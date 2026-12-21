@@ -85,7 +85,7 @@ function KpiCard({
 
 function MonitorStatusBar({ data }: { data: StandardMonitorData }) {
   const t = useTranslations();
-  const tv = (value: string) => (t.has(value) ? t(value) : value);
+  const translateValue = (value: string) => (t.has(value) ? t(value) : value);
   return (
     <Card className='[--card-spacing:--spacing(3)]'>
       <CardContent className='flex flex-wrap items-center justify-between gap-x-6 gap-y-3'>
@@ -104,7 +104,7 @@ function MonitorStatusBar({ data }: { data: StandardMonitorData }) {
         <div className='text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1 text-xs'>
           <span className='inline-flex items-center gap-1.5'>
             <Icons.clock className='size-3.5' />
-            {t('{schedule}自动检测', { schedule: tv(data.schedule) })}
+            {t('{schedule}自动检测', { schedule: translateValue(data.schedule) })}
           </span>
           <span>
             <T>最近检测</T> {data.lastCheckAt}

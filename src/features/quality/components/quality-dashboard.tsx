@@ -187,7 +187,7 @@ function GapList({
 
 function StatusFlags({ report }: { report: QualityReport }) {
   const t = useTranslations();
-  const tv = (value: string) => (t.has(value) ? t(value) : value);
+  const translateValue = (value: string) => (t.has(value) ? t(value) : value);
   return (
     <Card>
       <CardHeader>
@@ -251,7 +251,7 @@ function StatusFlags({ report }: { report: QualityReport }) {
                         flag.status === '待核' ? 'border-brand-yellow/40 text-brand-yellow' : ''
                       }
                     >
-                      {tv(flag.status)}
+                      {translateValue(flag.status)}
                     </Badge>
                   </td>
                 </tr>

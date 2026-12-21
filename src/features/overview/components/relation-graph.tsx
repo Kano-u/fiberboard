@@ -175,7 +175,7 @@ export function RelationGraph({
 
     const fibers = network.nodes
       .filter((node) => node.kind === 'fiber')
-      .sort((a, b) => b.value - a.value)
+      .toSorted((a, b) => b.value - a.value)
       .slice(0, fiberLimit ?? undefined);
 
     const textOf = (value: string) => {
@@ -238,7 +238,7 @@ export function RelationGraph({
         const raw = meanAngle((node.components ?? []).map((c) => fiberAngles.get(c) ?? -90));
         return { node, raw: ((raw % 360) + 360) % 360 };
       })
-      .sort((a, b) => a.raw - b.raw || a.node.label.localeCompare(b.node.label, 'zh'));
+      .toSorted((a, b) => a.raw - b.raw || a.node.label.localeCompare(b.node.label, 'zh'));
 
     const comboBase = ordered.map(({ node }, index) => {
       const angle = -90 + ((index + 0.5) * 360) / Math.max(ordered.length, 1);
@@ -321,7 +321,7 @@ export function RelationGraph({
       }
     }
 
-    const comboSorted = [...comboNodes].sort((a, b) => b.value - a.value);
+    const comboSorted = comboNodes.toSorted((a, b) => b.value - a.value);
     // 料子名是「棉/聚酯」这类中文组合名，另两种语言没有对应词条，硬标会中英混排。
     const comboLabels = locale.startsWith('zh');
     for (const node of comboSorted) {

@@ -175,6 +175,7 @@ export default function DocumentsBrowser({
                 key={selected.id}
                 src={`/api/documents/${encodeURIComponent(selected.id)}/file`}
                 title={`${selected.standardNo} ${selected.title}`}
+                sandbox='allow-same-origin'
                 className='bg-muted min-h-[60vh] w-full flex-1 lg:min-h-0'
               />
             </>

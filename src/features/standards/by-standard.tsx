@@ -17,7 +17,7 @@ export default function ByStandard({
   onPickCombo: (key: string) => void;
 }) {
   const t = useTranslations();
-  const tv = (value: string) => (t.has(value) ? t(value) : value);
+  const translateValue = (value: string) => (t.has(value) ? t(value) : value);
   const [query, setQuery] = useState('');
   const common = useMemo(() => countByStandard(rows), [rows]);
   const result = lookupStandard(query, rows, groups);
@@ -80,7 +80,7 @@ export default function ByStandard({
           <div className='skin-card text-card-foreground flex flex-col gap-3 p-4'>
             <div className='flex flex-wrap items-center gap-x-4 gap-y-1'>
               <span className='font-mono text-sm font-medium'>{result.hits[0].standard_no}</span>
-              <span className='text-sm'>{result.methods.map(tv).join(' / ')}</span>
+              <span className='text-sm'>{result.methods.map(translateValue).join(' / ')}</span>
               <span className='text-muted-foreground text-xs'>
                 {t('覆盖')} {result.groups.length} {t('种料子')} · {result.hits.length} {t('条')}
               </span>
@@ -138,8 +138,11 @@ export default function ByStandard({
                       <T>{row.stage}</T>
                     </td>
                     <td className='px-3 py-2'>
-                      <span className='line-clamp-2 block max-w-[220px]' title={tv(row.method)}>
-                        <T>{row.method}</T>
+                      <span
+                        className='line-clamp-2 block max-w-[220px]'
+                        title={translateValue(row.method)}
+                      >
+                        {translateValue(row.method)}
                       </span>
                     </td>
                     <td className='px-3 py-2 font-mono text-xs'>{standardLabel(row)}</td>
@@ -149,7 +152,7 @@ export default function ByStandard({
                           STATUS_TONE[row.status] ?? 'bg-muted text-muted-foreground'
                         }`}
                       >
-                        <T>{row.status}</T>
+                        {translateValue(row.status)}
                       </span>
                     </td>
                   </tr>

@@ -138,12 +138,12 @@ export function reverseLookup(query: string, rows: StandardRow[], nameOf: NameOf
   const keyword = query.trim().toLowerCase();
   if (!keyword) return { hits: [] as StandardRow[], combos: [] as string[] };
   const hits = rows.filter((row) => row.standard_no.toLowerCase().includes(keyword));
-  const combos = [...new Set(hits.map(nameOf))].sort((a, b) => a.localeCompare(b, 'zh'));
+  const combos = [...new Set(hits.map(nameOf))].toSorted((a, b) => a.localeCompare(b, 'zh'));
   return { hits, combos };
 }
 
 export function comboKeyOf(row: StandardRow): string {
-  return [...row.components].sort().join('|');
+  return [...row.components].toSorted().join('|');
 }
 
 export function canonicalMapOf(rows: StandardRow[]): Map<string, string> {
@@ -156,7 +156,7 @@ export function canonicalMapOf(rows: StandardRow[]): Map<string, string> {
   }
   const result = new Map<string, string>();
   for (const [key, names] of groups) {
-    const ranked = [...names.entries()].sort(
+    const ranked = [...names.entries()].toSorted(
       (a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh')
     );
     result.set(key, ranked[0][0]);
@@ -165,7 +165,7 @@ export function canonicalMapOf(rows: StandardRow[]): Map<string, string> {
 }
 
 export function canonicalNames(rows: StandardRow[]): string[] {
-  return [...new Set(canonicalMapOf(rows).values())].sort((a, b) => a.localeCompare(b, 'zh'));
+  return [...new Set(canonicalMapOf(rows).values())].toSorted((a, b) => a.localeCompare(b, 'zh'));
 }
 
 export type ComboGroup = {
@@ -218,7 +218,7 @@ export function groupCombos(rows: StandardRow[]): ComboGroup[] {
     });
   }
 
-  return groups.sort((a, b) => a.name.localeCompare(b.name, 'zh'));
+  return groups.toSorted((a, b) => a.name.localeCompare(b.name, 'zh'));
 }
 
 export function standardLabel(row: StandardRow): string {
@@ -275,7 +275,7 @@ export function countByStandard(rows: StandardRow[]): { no: string; count: numbe
   for (const row of rows) map.set(row.standard_no, (map.get(row.standard_no) ?? 0) + 1);
   return [...map.entries()]
     .map(([no, count]) => ({ no, count }))
-    .sort((a, b) => b.count - a.count || a.no.localeCompare(b.no, 'zh'));
+    .toSorted((a, b) => b.count - a.count || a.no.localeCompare(b.no, 'zh'));
 }
 
 const FIBER_WORDS = [

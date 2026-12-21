@@ -15,7 +15,6 @@ import { Input } from '@/components/ui/input';
 import { IconX } from '@tabler/icons-react';
 
 import { T } from '@/i18n/T';
-import { useTranslations } from 'next-intl';
 interface DataTableToolbarProps<TData extends RowData> extends React.ComponentProps<'div'> {
   table: ReactTable<DataTableFeatures, TData, unknown>;
 }

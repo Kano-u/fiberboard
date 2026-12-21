@@ -52,7 +52,6 @@ function ReviewSummary({
     description: string;
   };
 }) {
-  const t = useTranslations();
   return (
     <div className='space-y-3'>
       <Separator />

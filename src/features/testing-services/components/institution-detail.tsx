@@ -33,7 +33,7 @@ export function InstitutionDetail({ institution, onApply }: InstitutionDetailPro
       <div className='flex-1 space-y-6 px-4 py-5'>
         <div className='flex flex-wrap gap-1.5'>
           {institution.accreditation.map((a) => (
-            <Badge key={a} variant='secondary' className='text-emerald-700 dark:text-emerald-300'>
+            <Badge key={a} variant='secondary' className='text-success'>
               <Icons.circleCheck className='size-3' />
               {a}
             </Badge>

@@ -139,7 +139,6 @@ function ThemeSettingsForm() {
   const { resolvedTheme, setTheme } = useTheme();
 
   const supportsDark = themeSupportsDark(activeTheme);
-  const activeThemeName = THEMES.find((theme) => theme.value === activeTheme)?.name ?? activeTheme;
   const isDark = resolvedTheme === 'dark';
 
   function handleThemeChange(value: string | null) {

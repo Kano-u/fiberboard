@@ -82,7 +82,7 @@ export function OnboardingSheet({ open, onOpenChange }: OnboardingSheetProps) {
 
         {submitted ? (
           <div className='flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center'>
-            <div className='bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex size-14 items-center justify-center rounded-full'>
+            <div className='bg-success/10 text-success flex size-14 items-center justify-center rounded-full'>
               <Icons.circleCheck className='size-7' />
             </div>
             <div className='space-y-1'>

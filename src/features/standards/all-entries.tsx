@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 
-import { useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { comboKeyOf, normalizeSearch, standardLabel, type ComboGroup } from './matcher';
 import { STAGES, STATUSES, STATUS_TONE, type StandardRow } from './types';
 
@@ -30,7 +30,7 @@ export default function AllEntries({
   onStatusChange: (value: string) => void;
 }) {
   const t = useTranslations();
-  const tv = (value: string) => (t.has(value) ? t(value) : value);
+  const translateValue = (value: string) => (t.has(value) ? t(value) : value);
   const [query, setQuery] = useState('');
   const [stage, setStage] = useState('');
   const setStatus = onStatusChange;
@@ -45,7 +45,10 @@ export default function AllEntries({
     for (const group of groups) map.set(group.key, group.name);
     return map;
   }, [groups]);
-  const nameOf = (row: StandardRow) => nameByKey.get(comboKeyOf(row)) ?? row.fiber_combo;
+  const nameOf = useCallback(
+    (row: StandardRow) => nameByKey.get(comboKeyOf(row)) ?? row.fiber_combo,
+    [nameByKey]
+  );
 
   const filtered = useMemo(() => {
     const keyword = normalizeSearch(query);
@@ -69,12 +72,12 @@ export default function AllEntries({
       );
     });
     const factor = sort.desc ? -1 : 1;
-    return [...list].sort((a, b) => {
+    return list.toSorted((a, b) => {
       const av = sort.key === 'fiber_combo' ? nameOf(a) : String(a[sort.key] ?? '');
       const bv = sort.key === 'fiber_combo' ? nameOf(b) : String(b[sort.key] ?? '');
       return av.localeCompare(bv, 'zh') * factor;
     });
-  }, [rows, query, stage, status, sort, nameByKey]);
+  }, [rows, query, stage, status, sort, nameOf, t]);
 
   const selected = rows.find((row) => row.id === selectedId) ?? null;
   const dirty = query || stage || status;
@@ -211,8 +214,11 @@ export default function AllEntries({
                       <T>{row.stage}</T>
                     </td>
                     <td className='px-3 py-1.5'>
-                      <span className='line-clamp-2 block max-w-[260px]' title={tv(row.method)}>
-                        <T>{row.method}</T>
+                      <span
+                        className='line-clamp-2 block max-w-[260px]'
+                        title={translateValue(row.method)}
+                      >
+                        {translateValue(row.method)}
                       </span>
                     </td>
                     <td className='px-3 py-1.5 font-mono text-xs'>{row.standard_no}</td>
@@ -225,7 +231,7 @@ export default function AllEntries({
                           STATUS_TONE[row.status] ?? 'bg-muted text-muted-foreground'
                         }`}
                       >
-                        <T>{row.status}</T>
+                        {translateValue(row.status)}
                       </span>
                     </td>
                     <td className='px-3 py-1.5 text-right'>
@@ -258,16 +264,19 @@ export default function AllEntries({
           {selected ? (
             <dl className='flex flex-col gap-2 text-xs'>
               {[
-                ['料子', tv(nameOf(selected))],
-                ['环节', `${t('第 {n} 步', { n: selected.path_step })} · ${tv(selected.stage)}`],
-                ['方法', tv(selected.method)],
+                ['料子', translateValue(nameOf(selected))],
+                [
+                  '环节',
+                  `${t('第 {n} 步', { n: selected.path_step })} · ${translateValue(selected.stage)}`
+                ],
+                ['方法', translateValue(selected.method)],
                 ['编号', standardLabel(selected)],
-                ['名称', tv(selected.standard_title || '—')],
-                ['试剂', tv(selected.reagent || '—')],
-                ['状态', tv(selected.status)],
-                ['不适用', tv(selected.excludes || '—')],
-                ['备注', tv(selected.notes || '—')],
-                ['出处', tv(selected.source)]
+                ['名称', translateValue(selected.standard_title || '—')],
+                ['试剂', translateValue(selected.reagent || '—')],
+                ['状态', translateValue(selected.status)],
+                ['不适用', translateValue(selected.excludes || '—')],
+                ['备注', translateValue(selected.notes || '—')],
+                ['出处', translateValue(selected.source)]
               ].map(([label, value]) => (
                 <div key={label} className='flex flex-col gap-0.5'>
                   <dt className='text-muted-foreground'>

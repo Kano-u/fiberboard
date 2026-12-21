@@ -76,7 +76,6 @@ const genderOptions = [
 ];
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
-  const t = useTranslations();
   return (
     <div className='space-y-1'>
       <Separator />

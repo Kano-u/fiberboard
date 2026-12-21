@@ -19,7 +19,6 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { IconChevronDown, IconSearch, IconCheck } from '@tabler/icons-react';
 
-import { useTranslations } from 'next-intl';
 type FacetedSelectedValue<Multiple extends boolean> = Multiple extends true ? string[] : string;
 
 interface FacetedOption {
@@ -428,7 +427,6 @@ function FacetedLoading({
   className,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Loading>) {
-  const t = useTranslations();
   return (
     <CommandPrimitive.Loading
       data-slot='faceted-loading'
@@ -439,7 +437,6 @@ function FacetedLoading({
 }
 
 function FacetedGroup({ ...props }: React.ComponentProps<typeof CommandGroup>) {
-  const t = useTranslations();
   return <CommandGroup data-slot='faceted-group' {...props} />;
 }
 
@@ -450,7 +447,6 @@ function FacetedCommandItem({
   onSelect,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Item>) {
-  const t = useTranslations();
   return (
     <CommandPrimitive.Item
       className={cn(
@@ -486,7 +482,6 @@ interface FacetedItemProps extends React.ComponentProps<typeof CommandPrimitive.
 }
 
 function FacetedItem({ value, onSelect, ...props }: FacetedItemProps) {
-  const t = useTranslations();
   const store = useFacetedStore('FacetedItem');
   const isSelected = useFacetedStoreSelector(store, (state) =>
     getIsValueSelected(state.value, state.multiple, value)
@@ -510,7 +505,6 @@ function FacetedItem({ value, onSelect, ...props }: FacetedItemProps) {
 }
 
 function FacetedItemIndicator({ className, children, ...props }: React.ComponentProps<'span'>) {
-  const t = useTranslations();
   return (
     <span
       data-slot='faceted-item-indicator'

@@ -7,7 +7,6 @@ import { cn } from '@/lib/utils';
 import { useTranslations } from 'next-intl';
 /** 区块标题：· 系统相关 */
 export function StgSectionTitle({ children }: { children: ReactNode }) {
-  const t = useTranslations();
   return <h3 className='stg-section-title'>{children}</h3>;
 }
 
@@ -27,7 +26,6 @@ export function StgCard({
   watermark?: ReactNode;
   className?: string;
 }) {
-  const t = useTranslations();
   return (
     <section className={cn('stg-card', className)}>
       {watermark && (

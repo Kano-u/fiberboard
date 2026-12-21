@@ -48,7 +48,7 @@ const current = status.get('现行') ?? 0;
 
 /** 常用检测方法 TOP5：名称、条数、占全部条目百分比。 */
 const methodTop: MethodStat[] = [...methods.entries()]
-  .sort((a, b) => b[1] - a[1])
+  .toSorted((a, b) => b[1] - a[1])
   .slice(0, 5)
   .map(([name, count]) => ({
     name,
@@ -58,10 +58,10 @@ const methodTop: MethodStat[] = [...methods.entries()]
 
 /** 各纤维成分收录条数（取 TOP11 后升序，用于主趋势折线）。 */
 const fiberSeries: FiberPoint[] = [...components.entries()]
-  .sort((a, b) => b[1] - a[1])
+  .toSorted((a, b) => b[1] - a[1])
   .slice(0, 11)
   .map(([name, count]) => ({ label: shortOf(name), value: count }))
-  .sort((a, b) => a.value - b.value);
+  .toSorted((a, b) => a.value - b.value);
 
 const componentTotal = [...components.values()].reduce((sum, n) => sum + n, 0);
 
@@ -71,7 +71,7 @@ const edgeMap = new Map<string, FiberEdge>();
 for (const row of rows) {
   const labels = [...new Set(row.components.map((name) => shortOf(name)))]
     .filter((label) => topLabels.has(label))
-    .sort();
+    .toSorted();
   for (let i = 0; i < labels.length; i++) {
     for (let j = i + 1; j < labels.length; j++) {
       const key = `${labels[i]}|${labels[j]}`;
@@ -81,7 +81,7 @@ for (const row of rows) {
     }
   }
 }
-const cooccurrence: FiberEdge[] = [...edgeMap.values()].sort(
+const cooccurrence: FiberEdge[] = [...edgeMap.values()].toSorted(
   (a, b) => b.weight - a.weight || a.source.localeCompare(b.source)
 );
 
@@ -99,7 +99,7 @@ for (const row of graphOnlyRows) {
   if (bucket) bucket.count += 1;
   else comboBuckets.set(row.fiber_combo, { components: row.components, count: 1 });
 
-  const key = [...row.components].sort().join('|');
+  const key = [...row.components].toSorted().join('|');
   const names = comboNameCount.get(key) ?? new Map<string, number>();
   names.set(row.fiber_combo, (names.get(row.fiber_combo) ?? 0) + 1);
   comboNameCount.set(key, names);
@@ -108,7 +108,7 @@ for (const row of graphOnlyRows) {
 /** 同一成分组合有多种写法时（涤/棉 与 棉/涤），统一用最高频写法作为对照台检索词。 */
 const canonicalComboName = new Map<string, string>();
 for (const names of comboNameCount.values()) {
-  const canonical = [...names.entries()].sort(
+  const canonical = [...names.entries()].toSorted(
     (a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh')
   )[0][0];
   for (const name of names.keys()) canonicalComboName.set(name, canonical);
@@ -137,7 +137,7 @@ const fiberIdOf = (short: string) => `fiber:${short}`;
 /** 关系网专用：全部成分的全量共现边（不受 TOP11 折线口径限制）。 */
 const allEdgeMap = new Map<string, FiberEdge>();
 for (const row of graphOnlyRows) {
-  const labels = [...new Set(row.components.map((name) => shortOf(name)))].sort();
+  const labels = [...new Set(row.components.map((name) => shortOf(name)))].toSorted();
   for (let i = 0; i < labels.length; i++) {
     for (let j = i + 1; j < labels.length; j++) {
       const key = `${labels[i]}|${labels[j]}`;
@@ -201,7 +201,7 @@ export const fiberStats: FiberStats = {
   methodTop,
   fiberSeries,
   cooccurrence,
-  comboSeries: [...combos.values()].sort((a, b) => a - b),
+  comboSeries: [...combos.values()].toSorted((a, b) => a - b),
   donut,
   network
 };

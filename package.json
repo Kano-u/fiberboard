@@ -2,7 +2,6 @@
   "name": "next-shadcn-dashboard-starter",
   "version": "1.0.0",
   "private": true,
-  "packageManager": "npm@11.19.0",
   "author": {
     "name": "Kiran",
     "url": "https://github.com/Kiranism"
@@ -14,7 +13,7 @@
     "cleanup": "node scripts/cleanup.js",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint && npm run lint:deprecated",
-    "lint:deprecated": "oxlint --type-aware -A all -D typescript/no-deprecated --ignore-pattern 'src/components/ui/**' --ignore-pattern 'src/components/data-table/**' --ignore-pattern 'src/hooks/use-data-table.ts' src",
+    "lint:deprecated": "oxlint --type-aware -A all -D typescript/no-deprecated --ignore-pattern \"src/components/ui/**\" --ignore-pattern \"src/components/data-table/**\" --ignore-pattern \"src/hooks/use-data-table.ts\" src",
     "lint:fix": "oxlint --fix && npm run format",
     "lint:strict": "oxlint --deny-warnings",
     "format": "oxfmt --write . '!**/*.md' '!**/*.mdc' '!**/*.mdx' '!**/*.yml' '!**/*.yaml'",
@@ -95,5 +94,6 @@
     "!(scripts)/**/*.{js,jsx,tsx,ts,css,less,scss,sass}": [
       "oxfmt --write"
     ]
-  }
+  },
+  "packageManager": "npm@11.19.0"
 }

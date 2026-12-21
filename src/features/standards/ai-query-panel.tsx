@@ -46,7 +46,7 @@ const EXAMPLES = [
 
 function StepCard({ step, highlight }: { step: ComboGroup['steps'][number]; highlight: boolean }) {
   const t = useTranslations();
-  const tv = (value: string) => (t.has(value) ? t(value) : value);
+  const translateValue = (value: string) => (t.has(value) ? t(value) : value);
   return (
     <div
       className={`flex flex-col gap-1.5 ${
@@ -65,7 +65,7 @@ function StepCard({ step, highlight }: { step: ComboGroup['steps'][number]; high
               {t('{n} 种做法', { n: step.rows.length })}
             </span>
           )}
-          <span className='text-foreground/70'>{tv(step.stage)}</span>
+          <span className='text-foreground/70'>{translateValue(step.stage)}</span>
         </span>
       </div>
       {step.notApplicable ? (
@@ -80,7 +80,7 @@ function StepCard({ step, highlight }: { step: ComboGroup['steps'][number]; high
         <div className='flex flex-col gap-2'>
           {step.rows.map((row) => (
             <div key={row.id} className='flex flex-col gap-0.5'>
-              <span className='text-xs leading-snug'>{tv(row.method)}</span>
+              <span className='text-xs leading-snug'>{translateValue(row.method)}</span>
               <span className='text-muted-foreground font-mono text-[10px] leading-snug'>
                 {standardLabel(row)}
               </span>
@@ -90,12 +90,12 @@ function StepCard({ step, highlight }: { step: ComboGroup['steps'][number]; high
                     STATUS_TONE[row.status] ?? 'bg-muted text-muted-foreground'
                   }`}
                 >
-                  {tv(row.status)}
+                  {translateValue(row.status)}
                 </span>
               </span>
               {row.excludes && (
                 <span className='border-l-2 border-destructive/50 pl-1.5 text-[10px] leading-snug text-destructive'>
-                  {t('不适用')}: {tv(row.excludes)}
+                  {t('不适用')}: {translateValue(row.excludes)}
                 </span>
               )}
             </div>
@@ -117,9 +117,9 @@ function Answer({
 }) {
   const t = useTranslations();
   const locale = useLocale();
-  const tv = (value: string) => (t.has(value) ? t(value) : value);
+  const translateValue = (value: string) => (t.has(value) ? t(value) : value);
   const separator = locale === 'zh' || locale === 'ja' ? '、' : ', ';
-  const list = (values: string[]) => values.map(tv).join(separator);
+  const list = (values: string[]) => values.map(translateValue).join(separator);
   const group = result.combo ? groups.find((item) => item.name === result.combo) : null;
   const focus = result.stage;
   const citedRows = group?.rows.filter((row) => result.citations.includes(row.id)) ?? [];
@@ -159,7 +159,9 @@ function Answer({
       {citedRows.length > 0 && (
         <p className='text-muted-foreground/70 mt-1.5 text-[10px]'>
           {t('依据')}:{' '}
-          {citedRows.map((row) => `${tv(row.method)} ${standardLabel(row)}`).join(separator)}
+          {citedRows
+            .map((row) => `${translateValue(row.method)} ${standardLabel(row)}`)
+            .join(separator)}
         </p>
       )}
     </div>
@@ -171,7 +173,7 @@ function Answer({
         {aiAnswer}
         <p className='text-muted-foreground text-xs'>
           {t('听懂了「{combo}」，但对照表里没有它的条目。', {
-            combo: result.combo ? tv(result.combo) : t('这个料子')
+            combo: result.combo ? translateValue(result.combo) : t('这个料子')
           })}
         </p>
       </div>
@@ -194,7 +196,9 @@ function Answer({
           <T>{group.name}</T>
         </span>
         {focus && (
-          <span className='border-border rounded-full border px-2 py-0.5 text-xs'>{tv(focus)}</span>
+          <span className='border-border rounded-full border px-2 py-0.5 text-xs'>
+            {translateValue(focus)}
+          </span>
         )}
         <span className='text-muted-foreground/70 text-[10px]'>
           <T>{result.source === 'ai' ? 'AI 解析' : '本地解析'}</T>

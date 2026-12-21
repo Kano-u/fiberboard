@@ -251,7 +251,6 @@ function Sidebar({
 }
 
 function SidebarTrigger({ className, onClick, ...props }: React.ComponentProps<typeof Button>) {
-  const t = useTranslations();
   const { toggleSidebar } = useSidebar();
 
   return (

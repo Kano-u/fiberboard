@@ -31,8 +31,8 @@ export function ChatArea({
   const liveRegionRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (!messagesContainerRef.current) return;
     const container = messagesContainerRef.current;
+    if (!container || conversation.messages.length === 0) return;
     const behavior = shouldReduceMotion ? 'auto' : 'smooth';
 
     const scrollToBottom = () => {

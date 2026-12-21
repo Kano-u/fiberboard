@@ -31,7 +31,7 @@ export function NotificationsMarkAllAction() {
 }
 
 export default function NotificationsPage() {
-  const { notifications, markAsRead, unreadCount } = useNotificationStore();
+  const { notifications, markAsRead } = useNotificationStore();
   const router = useRouter();
   const t = useTranslations();
   const tr = (text: string) => (t.has(text) ? t(text) : text);

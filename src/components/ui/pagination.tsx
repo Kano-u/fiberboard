@@ -6,8 +6,7 @@ import { IconChevronLeft, IconChevronRight, IconDots } from '@tabler/icons-react
 
 import { getTranslations } from 'next-intl/server';
 import { T } from '@/i18n/T';
-async function Pagination({ className, ...props }: React.ComponentProps<'nav'>) {
-  const t = await getTranslations();
+function Pagination({ className, ...props }: React.ComponentProps<'nav'>) {
   return (
     <nav
       aria-label='分页'
@@ -18,8 +17,7 @@ async function Pagination({ className, ...props }: React.ComponentProps<'nav'>) 
   );
 }
 
-async function PaginationContent({ className, ...props }: React.ComponentProps<'ul'>) {
-  const t = await getTranslations();
+function PaginationContent({ className, ...props }: React.ComponentProps<'ul'>) {
   return (
     <ul
       data-slot='pagination-content'
@@ -29,8 +27,7 @@ async function PaginationContent({ className, ...props }: React.ComponentProps<'
   );
 }
 
-async function PaginationItem({ ...props }: React.ComponentProps<'li'>) {
-  const t = await getTranslations();
+function PaginationItem({ ...props }: React.ComponentProps<'li'>) {
   return <li data-slot='pagination-item' {...props} />;
 }
 
@@ -39,13 +36,7 @@ type PaginationLinkProps = {
 } & Pick<React.ComponentProps<typeof Button>, 'size'> &
   React.ComponentProps<'a'>;
 
-async function PaginationLink({
-  className,
-  isActive,
-  size = 'icon',
-  ...props
-}: PaginationLinkProps) {
-  const t = await getTranslations();
+function PaginationLink({ className, isActive, size = 'icon', ...props }: PaginationLinkProps) {
   return (
     <Button
       variant={isActive ? 'outline' : 'ghost'}

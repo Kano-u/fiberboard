@@ -35,7 +35,7 @@ const FIBER_TERMS = [
   ...Object.keys(FIBER_SHORT).map((term) => ({ term, target: term })),
   ...Object.entries(SHORT_EXTRA).map(([term, target]) => ({ term, target })),
   ...Object.entries(COMPONENT_ALIAS).map(([term, target]) => ({ term, target }))
-].sort((a, b) => b.term.length - a.term.length);
+].toSorted((a, b) => b.term.length - a.term.length);
 
 /** 从标准名称里抽取纤维成分，规则与标准元数据 CSV 导入脚本保持一致。 */
 function extractFibers(title: string): string[] {
@@ -49,7 +49,7 @@ function extractFibers(title: string): string[] {
       idx = rest.indexOf(term);
     }
   }
-  const ordered = found.sort((a, b) => a.idx - b.idx).map((item) => item.term);
+  const ordered = found.toSorted((a, b) => a.idx - b.idx).map((item) => item.term);
   const dedup: string[] = [];
   for (const name of ordered) {
     if (dedup.some((kept) => kept.includes(name))) continue;

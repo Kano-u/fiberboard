@@ -261,21 +261,21 @@ function NavMainItem({ item, activeUrl }: { item: NavItem; activeUrl?: string })
   );
 }
 
+async function logout() {
+  try {
+    await fetch('/api/auth/logout', { method: 'POST' });
+  } finally {
+    // 退出真实账号后回到游客模式：/ 无会话会自动走游客登录
+    window.location.href = '/';
+  }
+}
+
 function NavUser() {
   const t = useTranslations();
   const router = useRouter();
   const user = useAuth();
   const { isMobile, state } = useSidebar();
   const railMenu = state === 'collapsed' && !isMobile;
-
-  async function logout() {
-    try {
-      await fetch('/api/auth/logout', { method: 'POST' });
-    } finally {
-      // 退出真实账号后回到游客模式：/ 无会话会自动走游客登录
-      window.location.href = '/';
-    }
-  }
 
   return (
     <SidebarMenu>

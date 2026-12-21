@@ -36,9 +36,9 @@ const TABS = [
 type TabValue = (typeof TABS)[number]['value'];
 
 const STATUS_STYLE: Record<ApplicationStatus, string> = {
-  待审核: 'bg-amber-500/10 text-amber-700 dark:text-amber-400',
-  已通过: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
-  已驳回: 'bg-rose-500/10 text-rose-700 dark:text-rose-400'
+  待审核: 'bg-brand-yellow/10 text-brand-yellow',
+  已通过: 'bg-success/10 text-success',
+  已驳回: 'bg-destructive/10 text-destructive'
 };
 
 export function OnboardingReview() {
@@ -70,7 +70,7 @@ export function OnboardingReview() {
     onError: (error) => toast.error(error.message)
   });
 
-  const applications = data?.applications ?? [];
+  const applications = useMemo(() => data?.applications ?? [], [data?.applications]);
   const counts = useMemo(
     () => ({
       待审核: applications.filter((item) => item.status === '待审核').length,

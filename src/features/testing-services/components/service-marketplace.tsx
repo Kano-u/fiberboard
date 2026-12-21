@@ -24,13 +24,7 @@ import {
 } from '@/components/ui/select';
 import { Separator } from '@/components/ui/separator';
 import { Skeleton } from '@/components/ui/skeleton';
-import {
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle
-} from '@/components/ui/sheet';
+import { Sheet } from '@/components/ui/sheet';
 import { Icons } from '@/components/icons';
 import { T, useT } from '@/i18n/T';
 import { institutionQueries } from '@/features/institutions/api/queries';
@@ -55,12 +49,12 @@ const STEPS = [
 
 /** 服务领域 → 图标色板，纯展示，不依赖后端。 */
 const FIELD_TONES: Record<ServiceField, string> = {
-  纤维成分: 'bg-sky-500/10 text-sky-700 dark:text-sky-300',
-  纺织品安全: 'bg-rose-500/10 text-rose-700 dark:text-rose-300',
-  物理性能: 'bg-amber-500/10 text-amber-700 dark:text-amber-300',
-  生态环保: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
-  功能检测: 'bg-violet-500/10 text-violet-700 dark:text-violet-300',
-  羽绒羽毛: 'bg-cyan-500/10 text-cyan-700 dark:text-cyan-300'
+  纤维成分: 'bg-chart-1/10 text-chart-1',
+  纺织品安全: 'bg-chart-2/10 text-chart-2',
+  物理性能: 'bg-chart-3/10 text-chart-3',
+  生态环保: 'bg-success/10 text-success',
+  功能检测: 'bg-chart-4/10 text-chart-4',
+  羽绒羽毛: 'bg-chart-5/10 text-chart-5'
 };
 
 export function ServiceMarketplace() {
@@ -113,7 +107,7 @@ export function ServiceMarketplace() {
     <div className='flex flex-col gap-8'>
       {/* Hero */}
       <section className='from-primary/12 via-primary/5 relative overflow-hidden rounded-2xl bg-gradient-to-br to-transparent p-5 md:p-7'>
-        <div className='pointer-events-none absolute top-0 right-0 -mr-16 -mt-16 size-72 rounded-full bg-gradient-to-br from-violet-400/20 to-sky-400/10 blur-3xl' />
+        <div className='pointer-events-none absolute top-0 right-0 -mr-16 -mt-16 size-72 rounded-full bg-gradient-to-br from-chart-5/20 to-chart-1/10 blur-3xl' />
         <div className='relative space-y-5'>
           <div className='max-w-2xl space-y-3'>
             <Badge variant='secondary' className='gap-1'>
@@ -288,7 +282,7 @@ export function ServiceMarketplace() {
                     </div>
                   </div>
                   <CardAction>
-                    <Badge variant='secondary' className='gap-1 text-amber-600 dark:text-amber-400'>
+                    <Badge variant='secondary' className='gap-1 text-brand-yellow'>
                       ★ {item.rating.toFixed(1)}
                     </Badge>
                   </CardAction>
@@ -301,10 +295,7 @@ export function ServiceMarketplace() {
                         {a}
                       </Badge>
                     ))}
-                    <Badge
-                      variant='secondary'
-                      className='text-[10px] text-emerald-700 dark:text-emerald-300'
-                    >
+                    <Badge variant='secondary' className='text-[10px] text-success'>
                       <Icons.circleCheck className='size-3' />
                       <T>已认证</T>
                     </Badge>
