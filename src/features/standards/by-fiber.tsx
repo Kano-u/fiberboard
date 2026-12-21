@@ -1,6 +1,6 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Icons } from '@/components/icons';
@@ -12,12 +12,14 @@ import { STATUS_TONE, type StandardRow } from './types';
 
 import { T } from '@/i18n/T';
 function StepDots({ steps }: { steps: ComboGroup['steps'] }) {
+  const t = useTranslations();
+  const tv = (value: string) => (t.has(value) ? t(value) : value);
   return (
     <span className='flex items-center gap-1'>
       {steps.map((step) => (
         <span
           key={step.step}
-          title={step.missing ? `${step.stage}未收录` : step.stage}
+          title={step.missing ? `${tv(step.stage)} · ${t('未收录')}` : tv(step.stage)}
           className={`size-1.5 rounded-full ${
             step.missing ? 'bg-muted-foreground/25' : 'bg-success/60'
           }`}
@@ -28,13 +30,14 @@ function StepDots({ steps }: { steps: ComboGroup['steps'] }) {
 }
 
 function StatusTag({ status }: { status: string }) {
+  const t = useTranslations();
   return (
     <span
       className={`rounded px-1.5 py-0.5 text-[11px] leading-none ${
         STATUS_TONE[status] ?? 'bg-muted text-muted-foreground'
       }`}
     >
-      {status}
+      {t.has(status) ? t(status) : status}
     </span>
   );
 }
@@ -56,6 +59,10 @@ export default function ByFiber({
   onSelect: (key: string) => void;
 }) {
   const t = useTranslations();
+  const locale = useLocale();
+  const tv = (value: string) => (t.has(value) ? t(value) : value);
+  const separator = locale === 'zh' || locale === 'ja' ? '、' : ', ';
+  const list = (values: string[]) => values.map(tv).join(separator);
   const [query, setQuery] = useState(initialFiber);
   const [pickedRowId, setPickedRowId] = useState<string | null>(null);
   const recordedInitial = useRef(false);
@@ -143,8 +150,8 @@ export default function ByFiber({
                   <StepDots steps={item.steps} />
                 </span>
                 <span className='text-muted-foreground truncate text-[11px]'>
-                  {item.components.join(' / ')}
-                  {item.complete ? '' : ` · 缺${item.missingStages.join('、')}`}
+                  {item.components.map(tv).join(' / ')}
+                  {item.complete ? '' : ` · ${t('缺')} ${list(item.missingStages)}`}
                 </span>
               </button>
             );
@@ -196,17 +203,18 @@ export default function ByFiber({
                 </h2>
                 {group.complete ? (
                   <span className='bg-success/10 text-success px-2 py-0.5 text-[11px]'>
-                    三步齐全
+                    <T>三步齐全</T>
                   </span>
                 ) : (
                   <span className='bg-brand-yellow/10 text-brand-yellow px-2 py-0.5 text-[11px]'>
-                    缺{group.missingStages.join('、')}
+                    {t('缺')} {list(group.missingStages)}
                   </span>
                 )}
               </div>
               <p className='text-muted-foreground text-xs'>
-                {group.components.join(' / ')}
-                {group.aliases.length > 0 && `　也写作 ${group.aliases.join('、')}`}
+                {group.components.map(tv).join(' / ')}
+                {group.aliases.length > 0 &&
+                  `　${t('也写作 {names}', { names: list(group.aliases) })}`}
               </p>
             </div>
             <button
@@ -214,7 +222,7 @@ export default function ByFiber({
               onClick={() => copyWithToast(citationText(group))}
               className='skin-btn-secondary text-xs'
             >
-              复制依据清单
+              <T>复制依据清单</T>
             </button>
           </div>
 
@@ -230,12 +238,14 @@ export default function ByFiber({
                 )}
               >
                 <div className='flex items-center justify-between gap-1 text-[11px]'>
-                  <span className='text-muted-foreground'>第 {step.step} 步</span>
+                  <span className='text-muted-foreground'>{t('第 {n} 步', { n: step.step })}</span>
                   <span className='flex items-center gap-1.5'>
                     {step.multi && (
-                      <span className='text-primary text-[10px]'>{step.rows.length} 种做法</span>
+                      <span className='text-primary text-[10px]'>
+                        {t('{n} 种做法', { n: step.rows.length })}
+                      </span>
                     )}
-                    <span className='font-medium'>{step.stage}</span>
+                    <span className='font-medium'>{tv(step.stage)}</span>
                   </span>
                 </div>
 
@@ -258,7 +268,7 @@ export default function ByFiber({
                               : 'border-transparent hover:bg-muted/60'
                           }`}
                         >
-                          <span className='text-sm leading-tight'>{row.method}</span>
+                          <span className='text-sm leading-tight'>{tv(row.method)}</span>
                           <span className='text-muted-foreground font-mono text-[11px] leading-tight'>
                             {standardLabel(row)}
                           </span>
@@ -278,7 +288,7 @@ export default function ByFiber({
             <div className='skin-card text-card-foreground p-3'>
               <div className='mb-3 flex flex-wrap items-center justify-between gap-2'>
                 <span className='text-sm font-medium'>
-                  依据 · {activeRow.method} {standardLabel(activeRow)}
+                  <T>依据</T> · {tv(activeRow.method)} {standardLabel(activeRow)}
                 </span>
                 <div className='flex items-center gap-2'>
                   {activeRow.pdf_file && (
@@ -294,10 +304,10 @@ export default function ByFiber({
                     onClick={() =>
                       copyWithToast(
                         [
-                          `${group.name} ${activeRow.stage}：${activeRow.method} ${standardLabel(activeRow)}（${activeRow.status}）`,
-                          activeRow.reagent ? `试剂：${activeRow.reagent}` : '',
-                          activeRow.excludes ? `不适用：${activeRow.excludes}` : '',
-                          `来源：${activeRow.source}`
+                          `${tv(group.name)} ${tv(activeRow.stage)}: ${tv(activeRow.method)} ${standardLabel(activeRow)} (${tv(activeRow.status)})`,
+                          activeRow.reagent ? `${t('试剂')}: ${tv(activeRow.reagent)}` : '',
+                          activeRow.excludes ? `${t('不适用')}: ${tv(activeRow.excludes)}` : '',
+                          `${t('出处')}: ${tv(activeRow.source)}`
                         ]
                           .filter(Boolean)
                           .join('\n')
@@ -305,7 +315,7 @@ export default function ByFiber({
                     }
                     className='text-muted-foreground hover:text-foreground text-xs underline'
                   >
-                    复制这条
+                    <T>复制这条</T>
                   </button>
                 </div>
               </div>
@@ -320,8 +330,12 @@ export default function ByFiber({
                   ['出处', activeRow.source]
                 ].map(([label, value]) => (
                   <div key={label} className='flex flex-col gap-0.5'>
-                    <dt className='text-muted-foreground'>{label}</dt>
-                    <dd className='break-words'>{value}</dd>
+                    <dt className='text-muted-foreground'>
+                      <T>{label}</T>
+                    </dt>
+                    <dd className='break-words'>
+                      <T>{value}</T>
+                    </dd>
                   </div>
                 ))}
               </dl>

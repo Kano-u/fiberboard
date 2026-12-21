@@ -15,6 +15,8 @@ import {
   TableHeader,
   TableRow
 } from '@/components/ui/table';
+import { useTranslations } from 'next-intl';
+
 import { Icons } from '@/components/icons';
 import { T } from '@/i18n/T';
 import { cn } from '@/lib/utils';
@@ -82,6 +84,8 @@ function KpiCard({
 }
 
 function MonitorStatusBar({ data }: { data: StandardMonitorData }) {
+  const t = useTranslations();
+  const tv = (value: string) => (t.has(value) ? t(value) : value);
   return (
     <Card className='[--card-spacing:--spacing(3)]'>
       <CardContent className='flex flex-wrap items-center justify-between gap-x-6 gap-y-3'>
@@ -100,7 +104,7 @@ function MonitorStatusBar({ data }: { data: StandardMonitorData }) {
         <div className='text-muted-foreground flex flex-wrap items-center gap-x-4 gap-y-1 text-xs'>
           <span className='inline-flex items-center gap-1.5'>
             <Icons.clock className='size-3.5' />
-            <T>{`${data.schedule}自动检测`}</T>
+            {t('{schedule}自动检测', { schedule: tv(data.schedule) })}
           </span>
           <span>
             <T>最近检测</T> {data.lastCheckAt}
@@ -115,6 +119,7 @@ function MonitorStatusBar({ data }: { data: StandardMonitorData }) {
 }
 
 function StandardsTable({ data }: { data: StandardMonitorData }) {
+  const t = useTranslations();
   return (
     <Card>
       <CardHeader>
@@ -125,9 +130,7 @@ function StandardsTable({ data }: { data: StandardMonitorData }) {
           <T>每日凌晨自动比对标准状态，发现新版发布或废止时记录在此</T>
         </CardDescription>
         <CardAction>
-          <Badge variant='secondary'>
-            <T>{`${data.standards.length} 项标准`}</T>
-          </Badge>
+          <Badge variant='secondary'>{t('{count} 项标准', { count: data.standards.length })}</Badge>
         </CardAction>
       </CardHeader>
       <CardContent>
@@ -190,6 +193,7 @@ function StandardsTable({ data }: { data: StandardMonitorData }) {
 }
 
 function CheckTimeline({ data }: { data: StandardMonitorData }) {
+  const t = useTranslations();
   return (
     <Card className='h-full'>
       <CardHeader>
@@ -197,7 +201,7 @@ function CheckTimeline({ data }: { data: StandardMonitorData }) {
           <T>检测记录</T>
         </CardTitle>
         <CardDescription className='text-xs'>
-          <T>{`已连续监控 ${data.monitoredDays} 天`}</T>
+          {t('已连续监控 {days} 天', { days: data.monitoredDays })}
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -233,6 +237,7 @@ function CheckTimeline({ data }: { data: StandardMonitorData }) {
 }
 
 function ArticlesSection({ articles }: { articles: MonitorArticles }) {
+  const t = useTranslations();
   return (
     <Card>
       <CardHeader>
@@ -282,11 +287,9 @@ function ArticlesSection({ articles }: { articles: MonitorArticles }) {
           ))}
         </div>
         <p className='text-muted-foreground text-[11px]'>
-          <T>
-            {articles.fallback
-              ? '当前网络不可用，展示内置示例文章'
-              : `抓取自公开网页 · 更新于 ${articles.fetchedAt}`}
-          </T>
+          {articles.fallback
+            ? t('当前网络不可用，展示内置示例文章')
+            : t('抓取自公开网页 · 更新于 {time}', { time: articles.fetchedAt })}
         </p>
       </CardContent>
     </Card>
@@ -300,6 +303,7 @@ export default function StandardMonitorDashboard({
   data: StandardMonitorData;
   articles: MonitorArticles;
 }) {
+  const t = useTranslations();
   return (
     <div className='flex flex-col gap-4'>
       <MonitorStatusBar data={data} />
@@ -315,7 +319,7 @@ export default function StandardMonitorDashboard({
           label='累计检测'
           value={data.monitoredDays}
           suffix='次'
-          hint={`自 ${data.startedAt} 开始监控`}
+          hint={t('自 {date} 开始监控', { date: data.startedAt })}
           tone='good'
         />
         <KpiCard label='发现更新' value={data.updateCount} suffix='项' hint='近 4 天检测均无变化' />

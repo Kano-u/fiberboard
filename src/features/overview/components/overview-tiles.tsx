@@ -12,12 +12,14 @@ import { Badge } from '@/components/ui/badge';
 import { Icons } from '@/components/icons';
 import { cn } from '@/lib/utils';
 
+import { useTranslations } from 'next-intl';
 import type { FiberStats } from '../types';
 import { GoalRing, MethodBars, Sparkline } from './widgets';
 
 import { T } from '@/i18n/T';
 /** 右上卡片：收录料子（种数 + 方法数 + 阶梯趋势）。 */
 export function CollectedTile({ stats, className }: { stats: FiberStats; className?: string }) {
+  const t = useTranslations();
   return (
     <Card className={cn('justify-between gap-2 [--card-spacing:--spacing(3)]', className)}>
       <CardHeader>
@@ -32,7 +34,7 @@ export function CollectedTile({ stats, className }: { stats: FiberStats; classNa
             variant='secondary'
             className='border-transparent bg-muted text-muted-foreground tabular-nums'
           >
-            {stats.methodCount} 种方法
+            {t('{count} 种方法', { count: stats.methodCount })}
           </Badge>
         </CardAction>
       </CardHeader>
@@ -45,7 +47,9 @@ export function CollectedTile({ stats, className }: { stats: FiberStats; classNa
             <T>种</T>
           </span>
         </div>
-        <span className='text-muted-foreground text-xs'>共 {stats.total} 条检测条目</span>
+        <span className='text-muted-foreground text-xs'>
+          {t('共 {count} 条检测条目', { count: stats.total })}
+        </span>
         <Sparkline data={stats.comboSeries} className='mt-auto h-7 w-full' />
       </CardContent>
     </Card>
@@ -54,20 +58,25 @@ export function CollectedTile({ stats, className }: { stats: FiberStats; classNa
 
 /** 右中卡片：标准现行率（目标条数 + 环形占比 + 说明）。 */
 export function RateTile({ stats, className }: { stats: FiberStats; className?: string }) {
+  const t = useTranslations();
   return (
     <Card className={cn('gap-2 [--card-spacing:--spacing(2)]', className)}>
       <CardHeader>
         <CardTitle className='text-sm'>
           <T>标准现行率</T>
         </CardTitle>
-        <CardDescription className='text-xs'>目标 {stats.total} 条</CardDescription>
+        <CardDescription className='text-xs'>
+          {t('目标 {count} 条', { count: stats.total })}
+        </CardDescription>
       </CardHeader>
       <CardContent className='flex items-center gap-2'>
         <GoalRing value={stats.rate} className='max-w-[4.5rem]' />
         <p className='text-muted-foreground text-xs leading-relaxed'>
-          <span className='text-foreground font-medium'>{stats.current} 条</span> <T>现行，</T>
+          <span className='text-foreground font-medium'>
+            {t('现行 {count} 条', { count: stats.current })}
+          </span>
           <br />
-          还剩 {stats.rest} 条待核/换版。
+          {t('还剩 {count} 条待核/换版。', { count: stats.rest })}
         </p>
       </CardContent>
     </Card>

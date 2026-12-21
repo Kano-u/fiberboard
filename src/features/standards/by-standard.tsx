@@ -17,6 +17,7 @@ export default function ByStandard({
   onPickCombo: (key: string) => void;
 }) {
   const t = useTranslations();
+  const tv = (value: string) => (t.has(value) ? t(value) : value);
   const [query, setQuery] = useState('');
   const common = useMemo(() => countByStandard(rows), [rows]);
   const result = lookupStandard(query, rows, groups);
@@ -71,7 +72,7 @@ export default function ByStandard({
             <T>没有这个编号</T>
           </span>
           <span className='text-muted-foreground text-xs'>
-            对照表里收录的编号共 {common.length} 个，点上面任意一个试试
+            {t('对照表里收录的编号共 {count} 个，点上面任意一个试试', { count: common.length })}
           </span>
         </div>
       ) : (
@@ -79,7 +80,7 @@ export default function ByStandard({
           <div className='skin-card text-card-foreground flex flex-col gap-3 p-4'>
             <div className='flex flex-wrap items-center gap-x-4 gap-y-1'>
               <span className='font-mono text-sm font-medium'>{result.hits[0].standard_no}</span>
-              <span className='text-sm'>{result.methods.join(' / ')}</span>
+              <span className='text-sm'>{result.methods.map(tv).join(' / ')}</span>
               <span className='text-muted-foreground text-xs'>
                 {t('覆盖')} {result.groups.length} {t('种料子')} · {result.hits.length} {t('条')}
               </span>
@@ -130,11 +131,15 @@ export default function ByStandard({
               <tbody>
                 {result.hits.map((row) => (
                   <tr key={row.id} className='border-border border-t'>
-                    <td className='px-3 py-2 font-medium'>{row.fiber_combo}</td>
-                    <td className='text-muted-foreground px-3 py-2'>{row.stage}</td>
+                    <td className='px-3 py-2 font-medium'>
+                      <T>{row.fiber_combo}</T>
+                    </td>
+                    <td className='text-muted-foreground px-3 py-2'>
+                      <T>{row.stage}</T>
+                    </td>
                     <td className='px-3 py-2'>
-                      <span className='line-clamp-2 block max-w-[220px]' title={row.method}>
-                        {row.method}
+                      <span className='line-clamp-2 block max-w-[220px]' title={tv(row.method)}>
+                        <T>{row.method}</T>
                       </span>
                     </td>
                     <td className='px-3 py-2 font-mono text-xs'>{standardLabel(row)}</td>
@@ -144,7 +149,7 @@ export default function ByStandard({
                           STATUS_TONE[row.status] ?? 'bg-muted text-muted-foreground'
                         }`}
                       >
-                        {row.status}
+                        <T>{row.status}</T>
                       </span>
                     </td>
                   </tr>

@@ -10,6 +10,7 @@ import type { DataTableFeatures } from '@/lib/data-table-features';
 import { getVisibleSelectedRows } from '@/lib/data-table-utils';
 import { Button } from '@/components/ui/button';
 import { useDirection } from '@/components/ui/direction';
+import { useTranslations } from 'next-intl';
 import { T } from '@/i18n/T';
 import {
   Select,
@@ -84,6 +85,7 @@ function DataTablePaginationContent<TData extends RowData>({
   ...props
 }: DataTablePaginationContentProps<TData>) {
   const pageSizeLabelId = React.useId();
+  const t = useTranslations();
   const pageCount = table.getPageCount();
   const canPreviousPage = table.getCanPreviousPage();
   const canNextPage = table.getCanNextPage();
@@ -99,10 +101,15 @@ function DataTablePaginationContent<TData extends RowData>({
       {...props}
     >
       <div role='status' className='text-sm whitespace-nowrap text-muted-foreground'>
-        已选中 {selectedRowCount} 行
-        {selectedRowCount > visibleSelectedRowCount
-          ? `（另有 ${selectedRowCount - visibleSelectedRowCount} 行未显示）`
-          : ''}
+        {t(
+          selectedRowCount > visibleSelectedRowCount
+            ? '已选中 {selected} 行（另有 {hidden} 行未显示）'
+            : '已选中 {selected} 行',
+          {
+            selected: selectedRowCount,
+            hidden: selectedRowCount - visibleSelectedRowCount
+          }
+        )}
       </div>
       <div className='flex items-center gap-2 sm:gap-6 lg:gap-8'>
         <div className='hidden items-center gap-2 sm:flex'>
@@ -137,11 +144,14 @@ function DataTablePaginationContent<TData extends RowData>({
           role='status'
           className='flex items-center justify-center text-sm font-medium whitespace-nowrap'
         >
-          第 {pageCount === 0 ? 1 : pageIndex + 1} / {Math.max(pageCount, 1)} 页
+          {t('第 {page} / {pages} 页', {
+            page: pageCount === 0 ? 1 : pageIndex + 1,
+            pages: Math.max(pageCount, 1)
+          })}
         </div>
         <div className='flex items-center gap-1'>
           <Button
-            aria-label={'跳到第一页'}
+            aria-label={t('跳到第一页')}
             variant='outline'
             size='icon'
             className='hidden size-8 lg:flex'
@@ -151,7 +161,7 @@ function DataTablePaginationContent<TData extends RowData>({
             <IconChevronsLeft className='rtl:rotate-180' />
           </Button>
           <Button
-            aria-label={'跳到上一页'}
+            aria-label={t('跳到上一页')}
             variant='outline'
             size='icon'
             className='size-8'
@@ -161,7 +171,7 @@ function DataTablePaginationContent<TData extends RowData>({
             <IconChevronLeft className='rtl:rotate-180' />
           </Button>
           <Button
-            aria-label={'跳到下一页'}
+            aria-label={t('跳到下一页')}
             variant='outline'
             size='icon'
             className='size-8'
@@ -171,7 +181,7 @@ function DataTablePaginationContent<TData extends RowData>({
             <IconChevronRight className='rtl:rotate-180' />
           </Button>
           <Button
-            aria-label={'跳到最后一页'}
+            aria-label={t('跳到最后一页')}
             variant='outline'
             size='icon'
             className='hidden size-8 lg:flex'

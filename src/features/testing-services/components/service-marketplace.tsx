@@ -225,25 +225,29 @@ export function ServiceMarketplace() {
             </div>
             <Select value={area} onValueChange={(v) => setArea(v as AreaOption)}>
               <SelectTrigger className='w-32'>
-                <SelectValue />
+                <SelectValue>
+                  <T>{area}</T>
+                </SelectValue>
               </SelectTrigger>
               <SelectContent>
                 {AREA_OPTIONS.map((option) => (
                   <SelectItem key={option} value={option}>
-                    {option}
+                    <T>{option}</T>
                   </SelectItem>
                 ))}
               </SelectContent>
             </Select>
             <Select value={field} onValueChange={(v) => setField(v as ServiceField | '全部领域')}>
               <SelectTrigger className='w-32'>
-                <SelectValue />
+                <SelectValue>
+                  <T>{field}</T>
+                </SelectValue>
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value='全部领域'>{t('全部领域')}</SelectItem>
                 {SERVICE_FIELDS.map((option) => (
                   <SelectItem key={option} value={option}>
-                    {option}
+                    <T>{option}</T>
                   </SelectItem>
                 ))}
               </SelectContent>
@@ -321,12 +325,12 @@ export function ServiceMarketplace() {
                   </div>
 
                   <div className='flex flex-wrap gap-1.5'>
-                    {item.fields.map((f) => (
+                    {item.fields.map((fieldValue) => (
                       <span
-                        key={f}
-                        className={`rounded-md px-2 py-0.5 text-[11px] font-medium ${FIELD_TONES[f]}`}
+                        key={fieldValue}
+                        className={`rounded-md px-2 py-0.5 text-[11px] font-medium ${FIELD_TONES[fieldValue]}`}
                       >
-                        {f}
+                        <T>{fieldValue}</T>
                       </span>
                     ))}
                   </div>

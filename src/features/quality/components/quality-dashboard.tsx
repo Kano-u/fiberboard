@@ -15,6 +15,7 @@ import {
 import { Icons } from '@/components/icons';
 import { cn } from '@/lib/utils';
 
+import { useTranslations } from 'next-intl';
 import { T } from '@/i18n/T';
 import type { ComboGap, QualityReport, StatusFlag } from '../types';
 
@@ -185,6 +186,8 @@ function GapList({
 }
 
 function StatusFlags({ report }: { report: QualityReport }) {
+  const t = useTranslations();
+  const tv = (value: string) => (t.has(value) ? t(value) : value);
   return (
     <Card>
       <CardHeader>
@@ -248,7 +251,7 @@ function StatusFlags({ report }: { report: QualityReport }) {
                         flag.status === '待核' ? 'border-brand-yellow/40 text-brand-yellow' : ''
                       }
                     >
-                      {flag.status}
+                      {tv(flag.status)}
                     </Badge>
                   </td>
                 </tr>

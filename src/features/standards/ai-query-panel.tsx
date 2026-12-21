@@ -28,7 +28,7 @@ import type { InterpretResult } from './interpret';
 import { STATUS_TONE, type StandardRow } from './types';
 
 import { T } from '@/i18n/T';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 type Turn = {
   id: number;
   question: string;
@@ -45,6 +45,8 @@ const EXAMPLES = [
 ];
 
 function StepCard({ step, highlight }: { step: ComboGroup['steps'][number]; highlight: boolean }) {
+  const t = useTranslations();
+  const tv = (value: string) => (t.has(value) ? t(value) : value);
   return (
     <div
       className={`flex flex-col gap-1.5 ${
@@ -56,10 +58,14 @@ function StepCard({ step, highlight }: { step: ComboGroup['steps'][number]; high
       }`}
     >
       <div className='flex items-center justify-between gap-1 text-[10px] text-muted-foreground'>
-        <span className='step-badge'>第 {step.step} 步</span>
+        <span className='step-badge'>{t('第 {n} 步', { n: step.step })}</span>
         <span className='flex items-center gap-1'>
-          {step.multi && <span className='text-primary text-[9px]'>{step.rows.length} 种做法</span>}
-          <span className='text-foreground/70'>{step.stage}</span>
+          {step.multi && (
+            <span className='text-primary text-[9px]'>
+              {t('{n} 种做法', { n: step.rows.length })}
+            </span>
+          )}
+          <span className='text-foreground/70'>{tv(step.stage)}</span>
         </span>
       </div>
       {step.notApplicable ? (
@@ -74,7 +80,7 @@ function StepCard({ step, highlight }: { step: ComboGroup['steps'][number]; high
         <div className='flex flex-col gap-2'>
           {step.rows.map((row) => (
             <div key={row.id} className='flex flex-col gap-0.5'>
-              <span className='text-xs leading-snug'>{row.method}</span>
+              <span className='text-xs leading-snug'>{tv(row.method)}</span>
               <span className='text-muted-foreground font-mono text-[10px] leading-snug'>
                 {standardLabel(row)}
               </span>
@@ -84,12 +90,12 @@ function StepCard({ step, highlight }: { step: ComboGroup['steps'][number]; high
                     STATUS_TONE[row.status] ?? 'bg-muted text-muted-foreground'
                   }`}
                 >
-                  {row.status}
+                  {tv(row.status)}
                 </span>
               </span>
               {row.excludes && (
                 <span className='border-l-2 border-destructive/50 pl-1.5 text-[10px] leading-snug text-destructive'>
-                  不适用：{row.excludes}
+                  {t('不适用')}: {tv(row.excludes)}
                 </span>
               )}
             </div>
@@ -109,6 +115,11 @@ function Answer({
   groups: ComboGroup[];
   onCopy: (text: string) => void;
 }) {
+  const t = useTranslations();
+  const locale = useLocale();
+  const tv = (value: string) => (t.has(value) ? t(value) : value);
+  const separator = locale === 'zh' || locale === 'ja' ? '、' : ', ';
+  const list = (values: string[]) => values.map(tv).join(separator);
   const group = result.combo ? groups.find((item) => item.name === result.combo) : null;
   const focus = result.stage;
   const citedRows = group?.rows.filter((row) => result.citations.includes(row.id)) ?? [];
@@ -117,16 +128,18 @@ function Answer({
     <div className='skin-card p-3'>
       <div className='mb-1.5 flex items-center gap-2'>
         <span className='bg-primary text-primary-foreground rounded px-1.5 py-0.5 text-[10px]'>
-          AI 回答
+          <T>AI 回答</T>
         </span>
         <span className='text-muted-foreground/70 text-[10px]'>
-          {result.source === 'ai' ? '基于演练数据' : '本地粗筛'}
+          <T>{result.source === 'ai' ? '基于演练数据' : '本地粗筛'}</T>
         </span>
       </div>
       <p className='text-sm leading-relaxed'>{result.answer}</p>
       {result.nextStep && (
         <p className='mt-1.5 text-xs leading-relaxed'>
-          <span className='text-primary font-medium'>下一步</span>
+          <span className='text-primary font-medium'>
+            <T>下一步</T>
+          </span>
           <span className='text-muted-foreground'> · </span>
           {result.nextStep}
         </p>
@@ -135,7 +148,7 @@ function Answer({
         <ul className='mt-1.5 flex flex-col gap-1'>
           {result.pitfalls.map((item) => (
             <li key={item} className='text-brand-yellow text-[11px] leading-relaxed'>
-              注意：{item}
+              {t('注意：{item}', { item })}
             </li>
           ))}
         </ul>
@@ -145,7 +158,8 @@ function Answer({
       )}
       {citedRows.length > 0 && (
         <p className='text-muted-foreground/70 mt-1.5 text-[10px]'>
-          依据：{citedRows.map((row) => `${row.method} ${standardLabel(row)}`).join('、')}
+          {t('依据')}:{' '}
+          {citedRows.map((row) => `${tv(row.method)} ${standardLabel(row)}`).join(separator)}
         </p>
       )}
     </div>
@@ -156,7 +170,9 @@ function Answer({
       <div className='flex flex-col gap-2.5'>
         {aiAnswer}
         <p className='text-muted-foreground text-xs'>
-          听懂了「{result.combo ?? '这个料子'}」，但对照表里没有它的条目。
+          {t('听懂了「{combo}」，但对照表里没有它的条目。', {
+            combo: result.combo ? tv(result.combo) : t('这个料子')
+          })}
         </p>
       </div>
     );
@@ -166,19 +182,22 @@ function Answer({
     <div className='flex flex-col gap-2.5'>
       {aiAnswer}
       <p className='text-muted-foreground text-xs'>
-        共 {group.steps.length} 步 · {group.rows.length} 条依据
-        {!group.complete ? ' · 路线不完整' : ''}
+        {t('共 {steps} 步 · {rows} 条依据', {
+          steps: group.steps.length,
+          rows: group.rows.length
+        })}
+        {!group.complete ? ` · ${t('路线不完整')}` : ''}
       </p>
 
       <div className='flex flex-wrap items-center gap-1.5'>
         <span className='bg-primary/10 text-primary rounded-full px-2 py-0.5 text-xs font-medium'>
-          {group.name}
+          <T>{group.name}</T>
         </span>
         {focus && (
-          <span className='border-border rounded-full border px-2 py-0.5 text-xs'>{focus}</span>
+          <span className='border-border rounded-full border px-2 py-0.5 text-xs'>{tv(focus)}</span>
         )}
         <span className='text-muted-foreground/70 text-[10px]'>
-          {result.source === 'ai' ? 'AI 解析' : '本地解析'}
+          <T>{result.source === 'ai' ? 'AI 解析' : '本地解析'}</T>
         </span>
       </div>
 
@@ -190,7 +209,7 @@ function Answer({
 
       {!group.complete && (
         <p className='text-[11px] text-brand-yellow'>
-          缺{group.missingStages.join('、')}，路线不完整
+          {t('缺{stages}，路线不完整', { stages: list(group.missingStages) })}
         </p>
       )}
 
@@ -200,13 +219,13 @@ function Answer({
           onClick={() => onCopy(citationText(group))}
           className='skin-btn-secondary text-xs'
         >
-          复制依据
+          <T>复制依据</T>
         </button>
         <Link
           href={`/dashboard/standards?combo=${encodeURIComponent(group.name)}`}
           className='skin-btn-secondary text-xs'
         >
-          在对照台打开
+          <T>在对照台打开</T>
         </Link>
       </div>
     </div>
@@ -400,7 +419,7 @@ export default function AiQueryPanel({
           <div className='chat-frame-tools'>
             <span className='chat-frame-status text-muted-foreground text-xs'>
               {aiConfig.configured ? (
-                `已配置 · ${aiConfig.model}`
+                t('已配置 · {model}', { model: aiConfig.model })
               ) : isSuperadmin ? (
                 <T>尚未配置模型</T>
               ) : (
@@ -413,11 +432,19 @@ export default function AiQueryPanel({
                 onClick={() => setTurns([])}
                 className='text-muted-foreground hover:text-foreground text-xs underline'
               >
-                清空对话
+                <T>清空对话</T>
               </button>
             )}
             <button type='button' onClick={() => openSettings('ai')} className='chat-btn-blue'>
-              {isSuperadmin ? (aiConfig.configured ? '模型设置' : '配置模型') : 'AI 设置'}
+              {isSuperadmin ? (
+                aiConfig.configured ? (
+                  <T>模型设置</T>
+                ) : (
+                  <T>配置模型</T>
+                )
+              ) : (
+                <T>AI 设置</T>
+              )}
             </button>
           </div>
         </div>
@@ -436,7 +463,7 @@ export default function AiQueryPanel({
                       onClick={() => send(example)}
                       className='example-chip'
                     >
-                      {example}
+                      <T>{example}</T>
                     </button>
                   ))}
                 </div>
@@ -495,7 +522,7 @@ export default function AiQueryPanel({
                                 onClick={() => send(`${group.name} 怎么测`)}
                                 className='skin-chip hover:brightness-105'
                               >
-                                {group.name}
+                                <T>{group.name}</T>
                               </button>
                             ))}
                           </div>
@@ -528,7 +555,7 @@ export default function AiQueryPanel({
                       disabled={busy}
                       className='skin-chip followup-chip hover:brightness-105 disabled:opacity-50'
                     >
-                      {item.label}
+                      <T>{item.label}</T>
                     </button>
                   ))}
                 </div>
@@ -543,7 +570,7 @@ export default function AiQueryPanel({
           <div className='flex items-stretch gap-2'>
             <input
               className='skin-input flex-1 px-4 py-3 text-sm outline-none'
-              placeholder='例如：涤棉混纺的含量怎么测'
+              placeholder={t('例如：涤棉混纺的含量怎么测')}
               value={input}
               onChange={(event) => setInput(event.target.value)}
               onKeyDown={(event) => {
@@ -556,7 +583,7 @@ export default function AiQueryPanel({
               disabled={busy || (!usable && !input.trim())}
               className='skin-btn-primary h-auto! px-6! text-sm disabled:opacity-50'
             >
-              {busy ? '…' : '发送'}
+              {busy ? '…' : <T>发送</T>}
             </button>
           </div>
         </div>

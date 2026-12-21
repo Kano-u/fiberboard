@@ -15,6 +15,7 @@ import { normalizeSearch } from '@/features/standards/matcher';
 import { STATUS_TONE } from '@/features/standards/types';
 import type { DocumentEntry } from '@/features/documents/types';
 import { cn, formatBytes } from '@/lib/utils';
+import { T } from '@/i18n/T';
 
 function filterDocuments(documents: DocumentEntry[], query: string): DocumentEntry[] {
   const keyword = normalizeSearch(query);
@@ -118,11 +119,13 @@ export default function DocumentsBrowser({
                             STATUS_TONE[document.status] ?? 'bg-muted text-muted-foreground'
                           )}
                         >
-                          {document.status}
+                          <T>{document.status}</T>
                         </span>
                       )}
                     </span>
-                    <span className='mt-1 line-clamp-2 block text-sm'>{document.title}</span>
+                    <span className='mt-1 line-clamp-2 block text-sm'>
+                      <T>{document.title}</T>
+                    </span>
                     <span
                       className='text-muted-foreground mt-1 block truncate text-[11px]'
                       title={document.filename}
@@ -143,7 +146,7 @@ export default function DocumentsBrowser({
                 <div className='min-w-0'>
                   <p className='text-muted-foreground text-[11px]'>{t('当前文档')}</p>
                   <h2 className='truncate text-sm font-medium'>
-                    {selected.standardNo} · {selected.title}
+                    {selected.standardNo} · <T>{selected.title}</T>
                   </h2>
                   <p className='text-muted-foreground truncate text-xs' title={selected.filename}>
                     {selected.filename} · {formatBytes(selected.size)}

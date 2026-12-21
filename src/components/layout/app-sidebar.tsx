@@ -65,11 +65,11 @@ export default function AppSidebar() {
       <SidebarHeader className={cn(railPadding, 'pt-1.5')}>
         <Link
           href='/dashboard/overview'
-          aria-label='纤检看板'
+          aria-label={t('纤检看板')}
           className='sb-brand group-data-[state=collapsed]:justify-center'
         >
           <span className='sb-brand-mark' aria-hidden='true' />
-          <span className='sb-brand-name group-data-[state=collapsed]:hidden'>纤检看板</span>
+          <span className='sb-brand-name group-data-[state=collapsed]:hidden'>{t('纤检看板')}</span>
         </Link>
       </SidebarHeader>
       <SidebarContent className='overflow-x-hidden'>
@@ -291,7 +291,13 @@ function NavUser() {
           >
             <Icons.account />
             <div className='grid flex-1 text-left text-sm leading-tight'>
-              <span className='truncate font-medium'>{user?.displayName ?? t('未登录')}</span>
+              <span className='truncate font-medium'>
+                {user?.displayName
+                  ? t.has(user.displayName)
+                    ? t(user.displayName)
+                    : user.displayName
+                  : t('未登录')}
+              </span>
               <span className='text-sidebar-foreground/80 truncate text-xs'>
                 {user ? t(ROLE_LABELS[user.role]) : t('请重新登录')}
               </span>

@@ -30,6 +30,7 @@ export default function AllEntries({
   onStatusChange: (value: string) => void;
 }) {
   const t = useTranslations();
+  const tv = (value: string) => (t.has(value) ? t(value) : value);
   const [query, setQuery] = useState('');
   const [stage, setStage] = useState('');
   const setStatus = onStatusChange;
@@ -118,7 +119,7 @@ export default function AllEntries({
                   : 'border-border hover:bg-muted'
               }`}
             >
-              {item}
+              <T>{item}</T>
             </button>
           ))}
         </div>
@@ -134,7 +135,7 @@ export default function AllEntries({
                   : 'border-border hover:bg-muted'
               }`}
             >
-              {item}
+              <T>{item}</T>
             </button>
           ))}
         </div>
@@ -148,11 +149,11 @@ export default function AllEntries({
             }}
             className='text-muted-foreground hover:text-foreground text-xs underline'
           >
-            清空条件
+            <T>清空条件</T>
           </button>
         )}
         <span className='text-muted-foreground text-xs'>
-          {filtered.length} / {rows.length} 条
+          {filtered.length} / {rows.length} {t('条')}
         </span>
       </div>
 
@@ -180,13 +181,13 @@ export default function AllEntries({
                               active ? 'text-foreground' : ''
                             }`}
                           >
-                            {column.label}
+                            <T>{column.label}</T>
                             <span className='text-[9px]'>
                               {active ? (sort.desc ? '▼' : '▲') : '↕'}
                             </span>
                           </button>
                         ) : (
-                          column.label
+                          <T>{column.label}</T>
                         )}
                       </th>
                     );
@@ -206,10 +207,12 @@ export default function AllEntries({
                     <td className='px-3 py-1.5 font-medium'>
                       <T>{nameOf(row)}</T>
                     </td>
-                    <td className='text-muted-foreground px-3 py-1.5'>{row.stage}</td>
+                    <td className='text-muted-foreground px-3 py-1.5'>
+                      <T>{row.stage}</T>
+                    </td>
                     <td className='px-3 py-1.5'>
-                      <span className='line-clamp-2 block max-w-[260px]' title={row.method}>
-                        {row.method}
+                      <span className='line-clamp-2 block max-w-[260px]' title={tv(row.method)}>
+                        <T>{row.method}</T>
                       </span>
                     </td>
                     <td className='px-3 py-1.5 font-mono text-xs'>{row.standard_no}</td>
@@ -222,7 +225,7 @@ export default function AllEntries({
                           STATUS_TONE[row.status] ?? 'bg-muted text-muted-foreground'
                         }`}
                       >
-                        {row.status}
+                        <T>{row.status}</T>
                       </span>
                     </td>
                     <td className='px-3 py-1.5 text-right'>
@@ -243,7 +246,7 @@ export default function AllEntries({
           </div>
           {filtered.length === 0 && (
             <p className='text-muted-foreground px-4 py-10 text-center text-sm'>
-              这几项条件凑不到一起
+              <T>这几项条件凑不到一起</T>
             </p>
           )}
         </div>
@@ -255,19 +258,21 @@ export default function AllEntries({
           {selected ? (
             <dl className='flex flex-col gap-2 text-xs'>
               {[
-                ['料子', nameOf(selected)],
-                ['环节', `第 ${selected.path_step} 步 · ${selected.stage}`],
-                ['方法', selected.method],
+                ['料子', tv(nameOf(selected))],
+                ['环节', `${t('第 {n} 步', { n: selected.path_step })} · ${tv(selected.stage)}`],
+                ['方法', tv(selected.method)],
                 ['编号', standardLabel(selected)],
-                ['名称', selected.standard_title || '—'],
-                ['试剂', selected.reagent || '—'],
-                ['状态', selected.status],
-                ['不适用', selected.excludes || '—'],
-                ['备注', selected.notes || '—'],
-                ['出处', selected.source]
+                ['名称', tv(selected.standard_title || '—')],
+                ['试剂', tv(selected.reagent || '—')],
+                ['状态', tv(selected.status)],
+                ['不适用', tv(selected.excludes || '—')],
+                ['备注', tv(selected.notes || '—')],
+                ['出处', tv(selected.source)]
               ].map(([label, value]) => (
                 <div key={label} className='flex flex-col gap-0.5'>
-                  <dt className='text-muted-foreground'>{label}</dt>
+                  <dt className='text-muted-foreground'>
+                    <T>{label}</T>
+                  </dt>
                   <dd className='break-words'>{value}</dd>
                 </div>
               ))}
@@ -300,7 +305,7 @@ export default function AllEntries({
                       <T>{label}</T>
                     </dt>
                     <dd className='break-words'>
-                      {value}
+                      <T>{value}</T>
                       {label === '原文文件' && selected.standard_no && (
                         <a
                           href={`/dashboard/documents?q=${encodeURIComponent(selected.standard_no)}`}

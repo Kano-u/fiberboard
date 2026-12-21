@@ -20,6 +20,7 @@ import {
   ChartTooltip,
   ChartTooltipContent
 } from '@/components/ui/chart';
+import { useTranslations } from 'next-intl';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { cn } from '@/lib/utils';
 
@@ -150,6 +151,7 @@ export function RevenuePanel({
   chartClassName?: string;
   size?: 'default' | 'hero';
 }) {
+  const t = useTranslations();
   const [range, setRange] = useState<Range>('12m');
   return (
     <div className='flex flex-1 flex-col gap-4'>
@@ -164,7 +166,7 @@ export function RevenuePanel({
                 'font-semibold tracking-tight tabular-nums',
                 size === 'hero' ? 'text-4xl md:text-5xl' : 'text-3xl'
               )}
-              title={`含 ${stats.supplementCount} 条补充标准（未纳入关系图）`}
+              title={t('含 {count} 条补充标准（未纳入关系图）', { count: stats.supplementCount })}
             >
               {stats.total}
             </span>
@@ -175,7 +177,7 @@ export function RevenuePanel({
               variant='outline'
               className='border-transparent bg-success/10 text-success tabular-nums'
             >
-              现行 {stats.current} 条
+              {t('现行 {count} 条', { count: stats.current })}
             </Badge>
           </div>
         </div>
@@ -216,13 +218,15 @@ export function GoalRing({ value, className }: { value: number; className?: stri
 
 /** 常用检测方法 TOP5：条数 + 占比两列，条形按条数归一化。 */
 export function MethodBars({ items }: { items: MethodStat[] }) {
+  const t = useTranslations();
+  const tv = (value: string) => (t.has(value) ? t(value) : value);
   const max = items[0]?.count ?? 1;
   return (
     <ul className='flex flex-col gap-3'>
       {items.map((m) => (
         <li key={m.name} className='flex flex-col gap-1.5'>
           <div className='flex items-center justify-between text-xs'>
-            <span>{m.name}</span>
+            <span>{tv(m.name)}</span>
             <span className='text-muted-foreground flex items-baseline gap-6 tabular-nums'>
               <span>{m.count}</span>
               <span>{m.pct}%</span>
@@ -242,8 +246,10 @@ export function MethodBars({ items }: { items: MethodStat[] }) {
 
 /** 纤维成分占比环形图 + 图例。 */
 export function FiberDonut({ donut, className }: { donut: DonutSlice[]; className?: string }) {
+  const t = useTranslations();
+  const tv = (value: string) => (t.has(value) ? t(value) : value);
   const config = Object.fromEntries(
-    donut.map((d) => [d.key, { label: d.name, color: d.color }])
+    donut.map((d) => [d.key, { label: tv(d.name), color: d.color }])
   ) as ChartConfig;
   const pieData = donut.map((d) => ({ ...d, fill: d.color }));
   return (
@@ -271,7 +277,7 @@ export function FiberDonut({ donut, className }: { donut: DonutSlice[]; classNam
         {donut.map((d) => (
           <li key={d.key} className='flex items-center gap-1.5 whitespace-nowrap'>
             <span className='size-1.5 shrink-0 rounded-full' style={{ background: d.color }} />
-            <span className='shrink-0'>{d.name}</span>
+            <span className='shrink-0'>{tv(d.name)}</span>
             <span className='text-muted-foreground ml-auto shrink-0 tabular-nums'>{d.pct}%</span>
           </li>
         ))}

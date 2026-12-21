@@ -12,16 +12,8 @@ import NextTopLoader from 'nextjs-toploader';
 import { NuqsAdapter } from 'nuqs/adapters/next/app';
 import { NextIntlClientProvider } from 'next-intl';
 import { DEFAULT_LOCALE, isLocale, type Locale } from '@/i18n/config';
-import messagesZh from '@/i18n/messages/zh.json';
-import messagesEn from '@/i18n/messages/en.json';
-import messagesJa from '@/i18n/messages/ja.json';
+import { getMessages } from '@/i18n/messages';
 import '../styles/globals.css';
-
-const MESSAGES: Record<Locale, Record<string, string>> = {
-  zh: messagesZh,
-  en: messagesEn,
-  ja: messagesJa
-};
 
 const META_THEME_COLORS = {
   light: '#ffffff',
@@ -39,7 +31,7 @@ async function currentLocale(): Promise<Locale> {
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await currentLocale();
-  const m = MESSAGES[locale];
+  const m = getMessages(locale);
   const title = m[APP_TITLE_KEY] ?? APP_TITLE_KEY;
   const description = m[APP_DESC_KEY] ?? APP_DESC_KEY;
   return {
@@ -86,7 +78,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const isValidTheme = THEMES.some((t) => t.value === activeThemeValue);
   const themeToApply = isValidTheme ? activeThemeValue! : DEFAULT_THEME;
   const locale = await currentLocale();
-  const messages = MESSAGES[locale];
+  const messages = getMessages(locale);
   const htmlLang = locale === 'zh' ? 'zh-CN' : locale;
 
   return (

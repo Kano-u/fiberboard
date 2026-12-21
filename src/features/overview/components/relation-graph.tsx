@@ -64,7 +64,6 @@ const labelWidth = (text: string, fontSize: number) => {
   return width + 2;
 };
 
-
 type Point = { x: number; y: number };
 type LabelAnchor = 'start' | 'middle' | 'end';
 type Box = { x: number; y: number; w: number; h: number };
@@ -179,9 +178,18 @@ export function RelationGraph({
       .sort((a, b) => b.value - a.value)
       .slice(0, fiberLimit ?? undefined);
 
-    const textOf = (node: FiberNode) => (t.has(node.label) ? t(node.label) : node.label);
+    const textOf = (value: string) => {
+      if (t.has(value)) return t(value);
+      if (value.includes('/')) {
+        return value
+          .split('/')
+          .map((part) => (t.has(part) ? t(part) : part))
+          .join(' / ');
+      }
+      return value;
+    };
     const wantsLabel = (node: FiberNode) =>
-      node.value >= LABEL_MIN_COUNT && labelWidth(textOf(node), FIBER_FONT) <= LABEL_MAX_PX;
+      node.value >= LABEL_MIN_COUNT && labelWidth(textOf(node.label), FIBER_FONT) <= LABEL_MAX_PX;
 
     // 有标签的成分均匀铺满整圈：若按条数紧挨着排，前十几个全聚在同一侧，标签也只能堆成一坨。
     const labeledFibers = fibers.filter(wantsLabel);
@@ -249,7 +257,7 @@ export function RelationGraph({
         haloR: r,
         color: FIBER_COLOR[node.label] ?? PALETTE[hashIndex(node.label)],
         queryCount: 0,
-        text: textOf(node),
+        text: textOf(node.label),
         labelDx: dirX * (r + 7),
         labelDy: dirY * (r + 7),
         anchor: (dirX > 0.3 ? 'start' : dirX < -0.3 ? 'end' : 'middle') as LabelAnchor,
@@ -269,7 +277,7 @@ export function RelationGraph({
         haloR: r,
         color: FIBER_COLOR[node.components?.[0] ?? ''] ?? FALLBACK_COLOR,
         queryCount: 0,
-        text: textOf(node),
+        text: textOf(node.label),
         labelDx: dirX * (r + 4),
         labelDy: dirY * (r + 4),
         anchor: (dirX > 0.3 ? 'start' : dirX < -0.3 ? 'end' : 'middle') as LabelAnchor,
@@ -384,11 +392,31 @@ export function RelationGraph({
   );
 
   const hoveredNode = hovered ? nodeById.get(hovered) : null;
+  const translateText = (value: string) => {
+    if (t.has(value)) return t(value);
+    if (value.includes('/')) {
+      return value
+        .split('/')
+        .map((part) => (t.has(part) ? t(part) : part))
+        .join(' / ');
+    }
+    return value;
+  };
+  const translateList = (values: string[] | undefined, separator = ' / ') =>
+    (values ?? []).map(translateText).join(separator);
   /** 悬停文案与内圈标签用同一份渲染文本，避免英文界面里混进中文全名。 */
   const tooltipText = hoveredNode
     ? hoveredNode.kind === 'fiber'
-      ? `${hoveredNode.text} · ${hoveredNode.value} 条 · 近30天查询 ${hoveredNode.queryCount} 次`
-      : `${hoveredNode.text} · ${hoveredNode.value} 条 · 含 ${(hoveredNode.components ?? []).join(' / ')}`
+      ? t('{name} · {count} 条 · 近30天查询 {queries} 次', {
+          name: hoveredNode.text,
+          count: hoveredNode.value,
+          queries: hoveredNode.queryCount
+        })
+      : t('{name} · {count} 条 · 含 {components}', {
+          name: hoveredNode.text,
+          count: hoveredNode.value,
+          components: translateList(hoveredNode.components)
+        })
     : '';
   const tooltipWidth = Math.min(320, tooltipText.length * 11.5 + 26);
   const tooltipBelow = hoveredNode ? hoveredNode.y - hoveredNode.r < 30 : false;
@@ -472,7 +500,7 @@ export function RelationGraph({
           className='absolute inset-0 h-full w-full select-none'
           style={{ touchAction: 'none' }}
           role='img'
-          aria-label='纤维成分与收录料子的关系网络'
+          aria-label={t('纤维成分与收录料子的关系网络')}
         >
           <defs>
             {visibleLinks.map((link) => {
@@ -518,8 +546,19 @@ export function RelationGraph({
                 tabIndex={0}
                 aria-label={
                   node.kind === 'fiber'
-                    ? `${node.text}，${node.value} 条，近 30 天查询 ${node.queryCount} 次，点击在对照台匹配`
-                    : `料子 ${node.text}，${node.value} 条，含 ${(node.components ?? []).join('、')}，点击查看检测路线`
+                    ? t('{name}，{count} 条，近 30 天查询 {queries} 次，点击在对照台匹配', {
+                        name: node.text,
+                        count: node.value,
+                        queries: node.queryCount
+                      })
+                    : t('料子 {name}，{count} 条，含 {components}，点击查看检测路线', {
+                        name: node.text,
+                        count: node.value,
+                        components: translateList(
+                          node.components,
+                          locale === 'zh' || locale === 'ja' ? '、' : ', '
+                        )
+                      })
                 }
                 className='cursor-grab outline-none active:cursor-grabbing'
                 onPointerDown={(event) => handlePointerDown(event, node)}
@@ -599,17 +638,7 @@ export function RelationGraph({
                 fontSize={11}
                 className='fill-popover-foreground'
               >
-                {hoveredNode.kind === 'fiber' ? (
-                  <>
-                    {hoveredNode.text} · {hoveredNode.value} <T>条</T> · <T>近30天查询</T>{' '}
-                    {hoveredNode.queryCount} <T>次</T>
-                  </>
-                ) : (
-                  <>
-                    {hoveredNode.text} · {hoveredNode.value} <T>条</T> · <T>含</T>{' '}
-                    {(hoveredNode.components ?? []).join(' / ')}
-                  </>
-                )}
+                {tooltipText}
               </text>
             </g>
           )}
@@ -617,7 +646,8 @@ export function RelationGraph({
       </div>
       <div className='text-muted-foreground mt-1 shrink-0 text-[11px]'>
         <T>
-          内圈 = 成分（大小按条数，只标常用成分，悬停看条数）· 外圈 = 收录料子 · 光晕 = 近30天查询 · 拖动调位置，点击去匹配
+          内圈 = 成分（大小按条数，只标常用成分，悬停看条数）· 外圈 = 收录料子 · 光晕 = 近30天查询 ·
+          拖动调位置，点击去匹配
         </T>
       </div>
     </div>

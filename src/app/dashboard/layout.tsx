@@ -11,25 +11,34 @@ import { redirect } from 'next/navigation';
 import { getAllowedRoutes } from '@/lib/auth/access';
 import { isRouteAllowed } from '@/lib/auth/constants';
 import { getSession } from '@/lib/auth/session';
+import { getLocale, getTranslations } from 'next-intl/server';
+import type { Locale } from '@/i18n/config';
+import { getMessages } from '@/i18n/messages';
 
 import { T } from '@/i18n/T';
-export const metadata: Metadata = {
-  title: '数据概览',
-  description: '纤维成分与检测标准查询助手的后台界面',
-  robots: {
-    index: false,
-    follow: false
-  }
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const messages = getMessages(locale as Locale);
+  return {
+    title: messages['数据概览'] ?? '数据概览',
+    description:
+      messages['纤维成分与检测标准查询助手的后台界面'] ?? '纤维成分与检测标准查询助手的后台界面',
+    robots: {
+      index: false,
+      follow: false
+    }
+  };
+}
 
-function NoAccess({ pathname }: { pathname: string }) {
+async function NoAccess({ pathname }: { pathname: string }) {
+  const t = await getTranslations();
   return (
     <div className='flex flex-1 flex-col items-center justify-center gap-2 p-8 text-center'>
       <p className='text-lg font-medium'>
         <T>此页面未对你的角色开放</T>
       </p>
       <p className='text-muted-foreground text-sm'>
-        {pathname} 需要超级管理员在「用户与权限」中重新分配。
+        {t('{path} 需要超级管理员在「用户与权限」中重新分配。', { path: pathname })}
       </p>
     </div>
   );
