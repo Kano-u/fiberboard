@@ -1,3 +1,4 @@
+import { requireDeveloperFeature } from '@/lib/auth/developer';
 import PageContainer from '@/components/layout/page-container';
 import DemoForm from '@/components/forms/demo-form';
 
@@ -14,6 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
+  await requireDeveloperFeature('forms');
   return (
     <PageContainer pageTitle='基础表单' pageDescription='覆盖各种字段类型的完整表单示例。'>
       <DemoForm />

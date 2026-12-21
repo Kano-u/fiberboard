@@ -1,3 +1,4 @@
+import { requireDeveloperFeature } from '@/lib/auth/developer';
 import { HydrationBoundary, dehydrate, noop } from '@tanstack/react-query';
 import { getQueryClient } from '@/lib/query-client';
 import { pokemonQueries } from '@/features/react-query-demo/api/queries';
@@ -20,6 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ReactQueryPage() {
+  await requireDeveloperFeature('reactQuery');
   const queryClient = getQueryClient();
 
   // Prefetch on the server — data is ready before client JS loads

@@ -1,3 +1,4 @@
+import { requireDeveloperFeature } from '@/lib/auth/developer';
 import { Icons } from '@/components/icons';
 import PageContainer from '@/components/layout/page-container';
 import { buttonVariants } from '@/components/ui/button';
@@ -19,6 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
+  await requireDeveloperFeature('icons');
   return (
     <PageContainer
       pageTitle='图标'

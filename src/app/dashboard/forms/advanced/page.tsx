@@ -1,3 +1,4 @@
+import { requireDeveloperFeature } from '@/lib/auth/developer';
 import PageContainer from '@/components/layout/page-container';
 import AdvancedFormPatterns from '@/features/forms/components/advanced-form-patterns';
 
@@ -14,6 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
+  await requireDeveloperFeature('forms');
   return (
     <PageContainer
       pageTitle='高级表单模式'

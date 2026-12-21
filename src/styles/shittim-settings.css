@@ -116,7 +116,10 @@
   filter: none;
 }
 
-.stg-tab-about {
+.stg-rail-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
   margin-top: auto;
 }
 

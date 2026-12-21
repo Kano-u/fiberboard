@@ -1,3 +1,4 @@
+import { requireDeveloperFeature } from '@/lib/auth/developer';
 import ChatViewPage from '@/features/chat/components/chat-view-page';
 import { cookies } from 'next/headers';
 import type { Metadata } from 'next';
@@ -12,5 +13,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
+  await requireDeveloperFeature('chat');
   return <ChatViewPage />;
 }

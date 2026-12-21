@@ -2,7 +2,6 @@
 // 角色与权限定义（纯常量，Edge / Node 两端都可用）
 // ============================================================
 
-import { CONFIGURABLE_ROUTES } from '@/lib/nav-routes';
 export const ROLES = ['superadmin', 'admin', 'user'] as const;
 export type Role = (typeof ROLES)[number];
 
@@ -78,14 +77,27 @@ export function isConfigurableRole(value: unknown): value is ConfigurableRole {
   return typeof value === 'string' && (CONFIGURABLE_ROLES as readonly string[]).includes(value);
 }
 
-/** 默认可见页面：管理员全开，普通用户与游客可看仪表盘、纤检对照台、检测机构与检测服务广场。 */
+/** 默认可查看页面：管理员 11 页，普通用户与游客 6 页。 */
 export function defaultRouteAccess(): RouteAccess {
   return {
-    admin: CONFIGURABLE_ROUTES.map((route) => route.url),
+    admin: [
+      '/dashboard/overview',
+      '/dashboard/standards',
+      '/dashboard/standard-monitor',
+      '/dashboard/documents',
+      '/dashboard/data-quality',
+      '/dashboard/ai-query',
+      '/dashboard/users',
+      '/dashboard/institutions',
+      '/dashboard/testing-services',
+      '/dashboard/onboarding-review',
+      '/dashboard/notifications'
+    ],
     user: [
       '/dashboard/overview',
       '/dashboard/standards',
       '/dashboard/documents',
+      '/dashboard/ai-query',
       '/dashboard/institutions',
       '/dashboard/testing-services'
     ]

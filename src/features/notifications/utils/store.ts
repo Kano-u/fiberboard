@@ -20,74 +20,11 @@ type NotificationState = {
   unreadCount: () => number;
 };
 
-const mockNotifications: Notification[] = [
-  {
-    id: '1',
-    title: '新成员加入',
-    body: '陈晓已经加入研发空间。',
-    status: 'unread',
-    createdAt: new Date(Date.now() - 1000 * 60 * 5).toISOString(),
-    actions: [
-      {
-        id: 'view',
-        label: '查看空间',
-        type: 'redirect',
-        style: 'primary'
-      }
-    ]
-  },
-  {
-    id: '3',
-    title: '账单周期已更新',
-    body: '专业版已续订，下次出账时间为 2026 年 4 月 24 日。',
-    status: 'unread',
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 2).toISOString(),
-    actions: [
-      {
-        id: 'billing',
-        label: '查看账单',
-        type: 'redirect',
-        style: 'primary'
-      }
-    ]
-  },
-  {
-    id: '4',
-    title: '有新任务分配给你',
-    body: '看板上「首页数据图表」已指派给你。',
-    status: 'read',
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString(),
-    actions: [
-      {
-        id: 'open',
-        label: '打开看板',
-        type: 'redirect',
-        style: 'primary'
-      }
-    ]
-  },
-  {
-    id: '5',
-    title: '小林给你发来消息',
-    body: '小林：我们同步一下首页概览的数据口径？',
-    status: 'read',
-    createdAt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 3).toISOString(),
-    actions: [
-      {
-        id: 'open-chat',
-        label: '打开消息',
-        type: 'redirect',
-        style: 'primary'
-      }
-    ]
-  }
-];
-
 export const useNotificationStore = create<NotificationState>()(
   // To enable persistence across refreshes, uncomment the persist wrapper below:
   // persist(
   (set, get) => ({
-    notifications: mockNotifications,
+    notifications: [],
 
     markAsRead: (id) =>
       set((state) => ({

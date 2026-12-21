@@ -7,6 +7,7 @@ import { cn } from '@/lib/utils';
 import type { Metadata, Viewport } from 'next';
 import { cookies } from 'next/headers';
 import { getAllowedRoutes } from '@/lib/auth/access';
+import { getDeveloperAccess } from '@/lib/auth/developer';
 import { getSession } from '@/lib/auth/session';
 import NextTopLoader from 'nextjs-toploader';
 import { NuqsAdapter } from 'nuqs/adapters/next/app';
@@ -73,7 +74,8 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const cookieStore = await cookies();
   const session = await getSession();
-  const allowedRoutes = session ? await getAllowedRoutes(session.role) : [];
+  const developer = await getDeveloperAccess(session);
+  const allowedRoutes = session ? await getAllowedRoutes(session.role, developer) : [];
   const activeThemeValue = cookieStore.get('active_theme')?.value;
   const isValidTheme = THEMES.some((t) => t.value === activeThemeValue);
   const themeToApply = isValidTheme ? activeThemeValue! : DEFAULT_THEME;
@@ -117,6 +119,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 activeThemeValue={themeToApply}
                 user={session}
                 allowedRoutes={allowedRoutes}
+                developer={developer}
               >
                 <Toaster />
                 {children}

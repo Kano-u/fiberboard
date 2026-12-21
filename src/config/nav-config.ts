@@ -125,7 +125,8 @@ export const navGroups: NavGroup[] = [
         icon: 'kanban',
         shortcut: ['k', 'k'],
         isActive: false,
-        items: []
+        items: [],
+        developerFeature: 'kanban'
       },
       {
         title: '消息',
@@ -133,7 +134,8 @@ export const navGroups: NavGroup[] = [
         icon: 'chat',
         shortcut: ['c', 'c'],
         isActive: false,
-        items: []
+        items: [],
+        developerFeature: 'chat'
       },
       {
         title: 'AI 对话',
@@ -141,7 +143,8 @@ export const navGroups: NavGroup[] = [
         icon: 'sparkles',
         shortcut: ['a', 'i'],
         isActive: false,
-        items: []
+        items: [],
+        developerFeature: 'aiChat'
       }
     ]
   },
@@ -153,6 +156,7 @@ export const navGroups: NavGroup[] = [
         url: '#',
         icon: 'forms',
         isActive: true,
+        developerFeature: 'forms',
         items: [
           {
             title: '基础表单',
@@ -182,14 +186,16 @@ export const navGroups: NavGroup[] = [
         url: '/dashboard/react-query',
         icon: 'code',
         isActive: false,
-        items: []
+        items: [],
+        developerFeature: 'reactQuery'
       },
       {
         title: '图标',
         url: '/dashboard/elements/icons',
         icon: 'palette',
         isActive: false,
-        items: []
+        items: [],
+        developerFeature: 'icons'
       }
     ]
   },
@@ -216,14 +222,6 @@ export const navGroups: NavGroup[] = [
             icon: 'login'
           }
         ]
-      },
-      {
-        title: '开发者选项',
-        url: '/dashboard/developer',
-        icon: 'code',
-        developerOnly: true,
-        // 入口移到设置面板，侧边栏不再列出
-        sidebarHidden: true
       }
     ]
   },

@@ -1,4 +1,5 @@
 import { Icons } from '@/components/icons';
+import type { DeveloperFeature } from '@/lib/developer-features';
 
 export interface PermissionCheck {
   permission?: string;
@@ -20,8 +21,9 @@ export interface NavItem {
   isActive?: boolean;
   items?: NavItem[];
   access?: PermissionCheck;
-  developerOnly?: boolean;
-  /** 只从侧边栏隐藏，路由、权限与 ⌘K 搜索不变（如「用户与权限」「开发者选项」改为从设置进入）。 */
+  /** 仅在解锁的超级管理员开启对应开发者功能后可见、可访问。 */
+  developerFeature?: DeveloperFeature;
+  /** 只从侧边栏隐藏，路由、权限与 ⌘K 搜索不变（如「用户与权限」改为从设置进入）。 */
   sidebarHidden?: boolean;
 }
 

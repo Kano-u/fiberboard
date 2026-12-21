@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { IconBrandGithub, IconExternalLink, IconPalette } from '@tabler/icons-react';
 import pkg from '../../../package.json';
 
+import { useDeveloperAccess } from '@/components/layout/auth-provider';
 import { useThemeConfig } from '@/components/themes/active-theme';
 import { THEMES, themeSupportsDark } from '@/components/themes/theme.config';
 import { DialogClose, DialogDescription, DialogTitle } from '@/components/ui/dialog';
@@ -20,6 +21,8 @@ import {
 } from '@/components/ui/select';
 import { startThemeTransition } from '@/lib/theme-transition';
 import { useSettingsDialog, type SettingsSection } from '@/lib/settings-dialog-store';
+import { DeveloperSettingsSection } from '@/features/developer/components/developer-settings-section';
+import { useVersionUnlock } from '@/features/developer/hooks/use-version-unlock';
 import AiSettingsSection from '@/features/standards/ai-settings-section';
 import { StgCard, StgSectionTitle, StgYesNo } from './settings-shittim-parts';
 import { SettingsManageSection } from './settings-manage-section';
@@ -30,7 +33,7 @@ const THEME_ITEMS = THEMES.map((theme) => ({ value: theme.value, label: theme.na
 
 const REPO_URL = 'https://github.com/Kano-u/fiberboard';
 
-type SettingsTab = 'general' | 'ai' | 'manage' | 'about';
+type SettingsTab = 'general' | 'ai' | 'manage' | 'developer' | 'about';
 
 const TABS: { value: SettingsTab; label: string }[] = [
   { value: 'general', label: '通用' },
@@ -40,7 +43,7 @@ const TABS: { value: SettingsTab; label: string }[] = [
 
 /** 打开设置时定位到的页签：AI / 管理直接对应，其余回落到通用。 */
 function tabForSection(section: SettingsSection): SettingsTab {
-  return section === 'ai' || section === 'manage' ? section : 'general';
+  return section === 'ai' || section === 'manage' || section === 'developer' ? section : 'general';
 }
 
 /** 基沃托斯风格设置弹窗内容，渲染在 .stg-dialog 面板内 */
@@ -50,6 +53,8 @@ export function SettingsDialogShittim() {
   const [tab, setTab] = useState<SettingsTab>(tabForSection(section));
   const { activeTheme, setActiveTheme } = useThemeConfig();
   const { resolvedTheme, setTheme } = useTheme();
+  const developer = useDeveloperAccess();
+  const { handleVersionClick, isPending: isUnlockPending } = useVersionUnlock();
 
   // 聊天窗「配置模型」按钮会带 section='ai' 打开，自动定位到 AI 页签
   const [prevSection, setPrevSection] = useState(section);
@@ -102,14 +107,26 @@ export function SettingsDialogShittim() {
               <T>{label}</T>
             </button>
           ))}
-          <button
-            type='button'
-            className='stg-tab stg-tab-about'
-            data-active={tab === 'about'}
-            onClick={() => setTab('about')}
-          >
-            <T>关于</T>
-          </button>
+          <div className='stg-rail-footer'>
+            <button
+              type='button'
+              className='stg-tab'
+              data-active={tab === 'about'}
+              onClick={() => setTab('about')}
+            >
+              <T>关于</T>
+            </button>
+            {developer.unlocked && (
+              <button
+                type='button'
+                className='stg-tab'
+                data-active={tab === 'developer'}
+                onClick={() => setTab('developer')}
+              >
+                <T>开发者选项</T>
+              </button>
+            )}
+          </div>
         </nav>
 
         <div className='stg-content'>
@@ -179,6 +196,10 @@ export function SettingsDialogShittim() {
             </>
           )}
 
+          {tab === 'developer' && developer.unlocked && (
+            <DeveloperSettingsSection variant='shittim' onExit={() => setTab('general')} />
+          )}
+
           {tab === 'about' && (
             <>
               <StgSectionTitle>
@@ -186,7 +207,16 @@ export function SettingsDialogShittim() {
               </StgSectionTitle>
               <StgCard title={t('纤检对照台')} description={t('纤维成分与检测标准查询助手')}>
                 <div className='stg-about-row'>
-                  <span className='skin-chip stg-version'>v{pkg.version}</span>
+                  <button
+                    type='button'
+                    onClick={handleVersionClick}
+                    disabled={isUnlockPending}
+                    aria-label={t('版本信息')}
+                    title={t('连续点击 5 次开启开发者选项')}
+                    className='skin-chip stg-version cursor-pointer disabled:cursor-wait'
+                  >
+                    v{pkg.version}
+                  </button>
                   <a className='stg-link' href={REPO_URL} target='_blank' rel='noreferrer'>
                     <IconBrandGithub />
                     github.com/Kano-u/fiberboard
@@ -194,12 +224,6 @@ export function SettingsDialogShittim() {
                   </a>
                 </div>
               </StgCard>
-              <StgCard
-                title={t('数据说明')}
-                description={t(
-                  '收录的是研发演练数据，不是真实检测标准，仅用于课程演示与产品验证，请勿作为检测依据。'
-                )}
-              />
             </>
           )}
         </div>

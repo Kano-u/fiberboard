@@ -4,6 +4,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { getDocumentFile } from '@/features/documents/api/data';
 import { getSession } from '@/lib/auth/session';
 import { getAllowedRoutes } from '@/lib/auth/access';
+import { getDeveloperAccess } from '@/lib/auth/developer';
 import { isRouteAllowed } from '@/lib/auth/constants';
 
 type Params = { params: Promise<{ docId: string }> };
@@ -43,7 +44,7 @@ async function handle(request: NextRequest, { params }: Params, headOnly: boolea
   const session = await getSession();
   if (!session) return unauthorized();
 
-  const allowed = await getAllowedRoutes(session.role);
+  const allowed = await getAllowedRoutes(session.role, await getDeveloperAccess(session));
   if (!isRouteAllowed('/dashboard/documents', allowed)) return forbidden();
 
   const { docId } = await params;

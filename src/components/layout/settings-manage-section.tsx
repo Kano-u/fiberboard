@@ -4,7 +4,6 @@ import { useRouter } from 'next/navigation';
 
 import { Icons } from '@/components/icons';
 import { useAllowedRoutes, useAuth } from '@/components/layout/auth-provider';
-import { useDeveloperMode } from '@/hooks/use-developer-mode';
 import { hasPermission, isRouteAllowed } from '@/lib/auth/constants';
 import { useSettingsDialog } from '@/lib/settings-dialog-store';
 import { T } from '@/i18n/T';
@@ -17,13 +16,12 @@ export type ManageEntry = {
 };
 
 /**
- * 设置面板「管理」分区的入口，原侧边栏的「用户与权限」「开发者选项」。
- * 可见性跟侧边栏同一套规则：角色能力 + 页面授权 + 开发者模式。
+ * 设置面板「管理」分区的入口，原侧边栏的「用户与权限」。
+ * 可见性跟侧边栏同一套规则：角色能力 + 页面授权。
  */
 export function useManageEntries(): ManageEntry[] {
   const user = useAuth();
   const allowedRoutes = useAllowedRoutes();
-  const developerMode = useDeveloperMode();
 
   const entries: (ManageEntry & { visible: boolean })[] = [
     {
@@ -32,13 +30,6 @@ export function useManageEntries(): ManageEntry[] {
       description: '添加用户，设置角色与角色可见的页面',
       icon: Icons.userPen,
       visible: hasPermission(user?.role, 'manageUsers')
-    },
-    {
-      href: '/dashboard/developer',
-      title: '开发者选项',
-      description: '内部调试入口，仅在解锁后可见。',
-      icon: Icons.code,
-      visible: developerMode
     }
   ];
 
@@ -47,7 +38,7 @@ export function useManageEntries(): ManageEntry[] {
     .map(({ href, title, description, icon }) => ({ href, title, description, icon }));
 }
 
-/** 设置面板「管理」分区：两张入口卡片，点击后关闭弹窗并跳到对应页面。 */
+/** 设置面板「管理」分区：入口卡片，点击后关闭弹窗并跳到对应页面。 */
 export function SettingsManageSection() {
   const router = useRouter();
   const setOpen = useSettingsDialog((state) => state.setOpen);

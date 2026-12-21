@@ -24,6 +24,12 @@ import {
   type RouteAccess
 } from './constants';
 import { CONFIGURABLE_ROUTES } from '@/lib/nav-routes';
+import { isDeveloperFeature, type DeveloperFeature } from '@/lib/developer-features';
+
+export type DeveloperState = {
+  unlockedAt?: string;
+  features?: Partial<Record<DeveloperFeature, boolean>>;
+};
 
 export type AccountRecord = {
   id: string;
@@ -34,9 +40,10 @@ export type AccountRecord = {
   createdAt: string;
   builtin: boolean;
   lastLoginAt?: string;
+  developer?: DeveloperState;
 };
 
-export type PublicAccount = Omit<AccountRecord, 'passwordHash'>;
+export type PublicAccount = Omit<AccountRecord, 'passwordHash' | 'developer'>;
 
 type SessionRecord = {
   token: string;
@@ -203,7 +210,7 @@ function pruneSessions(db: AuthDb) {
 }
 
 function toPublic(account: AccountRecord): PublicAccount {
-  const { passwordHash: _passwordHash, ...rest } = account;
+  const { passwordHash: _passwordHash, developer: _developer, ...rest } = account;
   return rest;
 }
 
@@ -356,6 +363,53 @@ export async function deleteAccount(
     db.accounts = db.accounts.filter((a) => a.id !== id);
     db.sessions = db.sessions.filter((s) => s.uid !== id);
     return { ok: true } as { ok: true };
+  }, true);
+}
+
+// ------------------------------------------------------------
+// 开发者模式（仅超级管理员可解锁，权限校验在 API 层）
+// ------------------------------------------------------------
+
+export async function getAccountDeveloperState(id: string): Promise<DeveloperState | null> {
+  return withDb((db) => {
+    const developer = db.accounts.find((a) => a.id === id)?.developer;
+    if (!developer) return null;
+    return { ...developer, features: { ...developer.features } };
+  });
+}
+
+export async function unlockAccountDeveloperMode(id: string): Promise<boolean> {
+  return withDb((db) => {
+    const account = db.accounts.find((a) => a.id === id);
+    if (!account) return false;
+    account.developer = {
+      unlockedAt: account.developer?.unlockedAt ?? new Date().toISOString(),
+      features: { ...account.developer?.features }
+    };
+    return true;
+  }, true);
+}
+
+export async function exitAccountDeveloperMode(id: string): Promise<boolean> {
+  return withDb((db) => {
+    const account = db.accounts.find((a) => a.id === id);
+    if (!account) return false;
+    delete account.developer;
+    return true;
+  }, true);
+}
+
+export async function setAccountDeveloperFeature(
+  id: string,
+  feature: DeveloperFeature,
+  enabled: boolean
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  if (!isDeveloperFeature(feature)) return { ok: false, error: '功能项不正确' };
+  return withDb((db) => {
+    const account = db.accounts.find((a) => a.id === id);
+    if (!account?.developer?.unlockedAt) return { ok: false, error: '开发者选项未解锁' };
+    account.developer.features = { ...account.developer.features, [feature]: enabled };
+    return { ok: true };
   }, true);
 }
 

@@ -10,6 +10,7 @@ import { cookies, headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { getAllowedRoutes } from '@/lib/auth/access';
 import { isRouteAllowed } from '@/lib/auth/constants';
+import { getDeveloperAccess } from '@/lib/auth/developer';
 import { getSession } from '@/lib/auth/session';
 import { getLocale, getTranslations } from 'next-intl/server';
 import type { Locale } from '@/i18n/config';
@@ -56,8 +57,10 @@ export default async function DashboardLayout({ children }: { children: React.Re
   }
 
   // 页面权限同样在这里把关：proxy 把 pathname 写进 x-pathname，layout 才拿得到当前路由。
+  const developer = await getDeveloperAccess(session);
   const allowed =
-    pathname === '/dashboard' || isRouteAllowed(pathname, await getAllowedRoutes(session.role));
+    pathname === '/dashboard' ||
+    isRouteAllowed(pathname, await getAllowedRoutes(session.role, developer));
 
   // Persisting the sidebar state in the cookie.
   const cookieStore = await cookies();

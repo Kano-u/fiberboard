@@ -1,11 +1,9 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { toast } from 'sonner';
+import { useState } from 'react';
 import pkg from '../../../package.json';
-import { unlockDeveloperMode } from '@/hooks/use-developer-mode';
+import { useVersionUnlock } from '@/features/developer/hooks/use-version-unlock';
 import { Icons } from '@/components/icons';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import {
   Dialog,
@@ -14,7 +12,6 @@ import {
   DialogHeader,
   DialogTitle
 } from '@/components/ui/dialog';
-import { Separator } from '@/components/ui/separator';
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
 
 import { T } from '@/i18n/T';
@@ -22,7 +19,6 @@ import { useTranslations } from 'next-intl';
 const APP_NAME = '纤检对照台';
 const APP_TAGLINE = '纤维成分与检测标准查询助手';
 const REPO_URL = 'https://github.com/Kano-u/fiberboard';
-const UPSTREAM_URL = 'https://github.com/Kiranism/next-shadcn-dashboard-starter';
 
 const FEATURES = [
   {
@@ -40,15 +36,7 @@ const FEATURES = [
 export function AboutDialog() {
   const t = useTranslations();
   const [open, setOpen] = useState(false);
-  const versionTaps = useRef(0);
-
-  function handleVersionClick() {
-    versionTaps.current += 1;
-    if (versionTaps.current < 5) return;
-    versionTaps.current = 0;
-    unlockDeveloperMode();
-    toast.success(t('开发者选项已解锁'));
-  }
+  const { handleVersionClick, isPending } = useVersionUnlock();
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -79,8 +67,9 @@ export function AboutDialog() {
         <button
           type='button'
           onClick={handleVersionClick}
+          disabled={isPending}
           aria-label={t('版本信息')}
-          className='hover:bg-muted/50 flex w-full items-center justify-between gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors'
+          className='hover:bg-muted/50 flex w-full items-center justify-between gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors disabled:cursor-wait'
         >
           <div className='flex min-w-0 flex-col gap-0.5'>
             <span className='text-sm font-medium'>
@@ -124,33 +113,6 @@ export function AboutDialog() {
             ))}
           </ul>
         </div>
-
-        <Alert className='bg-muted/50'>
-          <Icons.warning />
-          <AlertTitle>
-            <T>数据说明</T>
-          </AlertTitle>
-          <AlertDescription className='text-xs leading-relaxed'>
-            <T>
-              收录的是研发演练数据，不是真实检测标准，仅用于课程演示与产品验证，请勿作为检测依据。
-            </T>
-          </AlertDescription>
-        </Alert>
-
-        <Separator />
-
-        <p className='text-muted-foreground text-center text-xs leading-relaxed'>
-          MIT License · 基于{' '}
-          <a
-            href={UPSTREAM_URL}
-            target='_blank'
-            rel='noreferrer'
-            className='hover:text-foreground underline underline-offset-3'
-          >
-            next-shadcn-dashboard-starter
-          </a>{' '}
-          构建
-        </p>
       </DialogContent>
     </Dialog>
   );

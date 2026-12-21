@@ -26,8 +26,7 @@ import {
 import { AboutDialog } from '@/components/layout/about-dialog';
 import { SettingsDialog } from '@/components/layout/settings-dialog';
 import { navGroups } from '@/config/nav-config';
-import { filterHiddenNavGroups, useFilteredNavGroups } from '@/hooks/use-nav';
-import { useNavVisibility } from '@/hooks/use-nav-visibility';
+import { filterSidebarHiddenNavGroups, useFilteredNavGroups } from '@/hooks/use-nav';
 import { useAuth } from '@/components/layout/auth-provider';
 import { hasPermission, ROLE_LABELS } from '@/lib/auth/constants';
 import { cn } from '@/lib/utils';
@@ -56,8 +55,7 @@ export default function AppSidebar() {
   const t = useTranslations();
   const pathname = usePathname();
   const developerGroups = useFilteredNavGroups(navGroups);
-  const { hidden } = useNavVisibility();
-  const filteredGroups = filterHiddenNavGroups(developerGroups, hidden);
+  const filteredGroups = filterSidebarHiddenNavGroups(developerGroups);
   const activeUrl = getActiveUrl(pathname, filteredGroups);
 
   return (

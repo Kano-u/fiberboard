@@ -3,6 +3,7 @@
 import { useTheme } from 'next-themes';
 
 import { Icons } from '@/components/icons';
+import { useDeveloperAccess } from '@/components/layout/auth-provider';
 import { useThemeConfig } from '@/components/themes/active-theme';
 import { THEMES, themeSupportsDark } from '@/components/themes/theme.config';
 import {
@@ -27,6 +28,7 @@ import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useSettingsDialog, type SettingsSection } from '@/lib/settings-dialog-store';
 import { startThemeTransition } from '@/lib/theme-transition';
+import { DeveloperSettingsSection } from '@/features/developer/components/developer-settings-section';
 import AiSettingsSection from '@/features/standards/ai-settings-section';
 import { SettingsDialogShittim } from './settings-dialog-shittim';
 import { SettingsManageSection } from './settings-manage-section';
@@ -49,6 +51,7 @@ export function SettingsDialog() {
   const setOpen = useSettingsDialog((state) => state.setOpen);
   const setSection = useSettingsDialog((state) => state.setSection);
   const { activeTheme } = useThemeConfig();
+  const developer = useDeveloperAccess();
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -101,6 +104,17 @@ export function SettingsDialog() {
                   </span>
                 </TabsTrigger>
               ))}
+              {developer.unlocked && (
+                <TabsTrigger
+                  value='developer'
+                  className='mt-auto w-full justify-start gap-2 px-2 py-1.5'
+                >
+                  <Icons.code />
+                  <span>
+                    <T>开发者选项</T>
+                  </span>
+                </TabsTrigger>
+              )}
             </TabsList>
 
             <TabsContent
@@ -126,6 +140,12 @@ export function SettingsDialog() {
             >
               <SettingsManageSection />
             </TabsContent>
+
+            {developer.unlocked && (
+              <TabsContent value='developer' className='min-w-0 min-h-0 flex-1 overflow-y-auto p-4'>
+                <DeveloperSettingsSection onExit={() => setSection('theme')} />
+              </TabsContent>
+            )}
           </Tabs>
         </DialogContent>
       )}

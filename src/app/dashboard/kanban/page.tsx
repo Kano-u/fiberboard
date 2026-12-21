@@ -1,3 +1,4 @@
+import { requireDeveloperFeature } from '@/lib/auth/developer';
 import KanbanViewPage from '@/features/kanban/components/kanban-view-page';
 import { cookies } from 'next/headers';
 import type { Metadata } from 'next';
@@ -12,5 +13,6 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function page() {
+  await requireDeveloperFeature('kanban');
   return <KanbanViewPage />;
 }

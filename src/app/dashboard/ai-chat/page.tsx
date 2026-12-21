@@ -1,3 +1,4 @@
+import { requireDeveloperFeature } from '@/lib/auth/developer';
 import PageContainer from '@/components/layout/page-container';
 import { AiChatDemo } from '@/features/ai-chat/components/ai-chat-demo';
 import { cookies } from 'next/headers';
@@ -13,6 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
+  await requireDeveloperFeature('aiChat');
   return (
     <PageContainer>
       <AiChatDemo />
