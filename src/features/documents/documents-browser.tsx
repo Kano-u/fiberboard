@@ -171,11 +171,11 @@ export default function DocumentsBrowser({
                   </a>
                 </div>
               </div>
+              {/* oxlint-disable-next-line react/iframe-missing-sandbox -- Chrome 内置 PDF 查看器在 sandbox iframe 中无法渲染；文档接口固定返回 application/pdf 且带 nosniff */}
               <iframe
                 key={selected.id}
                 src={`/api/documents/${encodeURIComponent(selected.id)}/file`}
                 title={`${selected.standardNo} ${selected.title}`}
-                sandbox='allow-same-origin'
                 className='bg-muted min-h-[60vh] w-full flex-1 lg:min-h-0'
               />
             </>
