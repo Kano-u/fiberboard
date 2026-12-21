@@ -238,7 +238,7 @@ const FEATURES = {
     // demo-form is the basic-forms page's component; use-stepper is only
     // consumed by the multi-step demo — both orphaned once the pages go.
     // The shared field components (src/components/forms/fields, src/lib/form)
-    // stay: the product and user forms use them.
+    // stay: the institution and user forms use them.
     files: ['src/components/forms/demo-form.tsx', 'src/hooks/use-stepper.tsx'],
     dependencies: [],
     navItemsToRemove: [

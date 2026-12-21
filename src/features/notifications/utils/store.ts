@@ -37,21 +37,6 @@ const mockNotifications: Notification[] = [
     ]
   },
   {
-    id: '2',
-    title: '新增商品',
-    body: '「专业版仪表盘」已加入商品目录。',
-    status: 'unread',
-    createdAt: new Date(Date.now() - 1000 * 60 * 30).toISOString(),
-    actions: [
-      {
-        id: 'view-product',
-        label: '查看商品',
-        type: 'redirect',
-        style: 'primary'
-      }
-    ]
-  },
-  {
     id: '3',
     title: '账单周期已更新',
     body: '专业版已续订，下次出账时间为 2026 年 4 月 24 日。',

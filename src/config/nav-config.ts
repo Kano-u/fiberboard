@@ -87,14 +87,6 @@ export const navGroups: NavGroup[] = [
         items: []
       },
       {
-        title: '商品管理',
-        url: '/dashboard/product',
-        icon: 'product',
-        shortcut: ['p', 'p'],
-        isActive: false,
-        items: []
-      },
-      {
         title: '用户管理',
         url: '/dashboard/users',
         icon: 'teams',

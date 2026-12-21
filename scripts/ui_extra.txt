@@ -10,7 +10,6 @@ yyyy年M月d日|yyyy/MM/dd|yyyy年M月d日
 · 路线不完整|· Incomplete route|・ルート未完成
 aiChatRevenueSummary|上个月营收 ¥1,250，环比增长 12.5%，上升趋势明确。|Last month's revenue was ¥1,250, up 12.5% month over month — a clear upward trend.|先月の売上は ¥1,250、前月比 12.5% 増で、上昇傾向は明確です。
 上个月营收怎么样？接下来我该抓哪一块？|How was last month's revenue? What should I focus on next?|先月の売上はどうでしたか？次は何に注力すべきですか？
-上传一张商品图片|Upload a product image|商品画像をアップロード
 上海|Shanghai|上海
 不愿透露|Prefer not to say|回答しない
 不错。那接下来重点放哪里？|Good. So where should we focus next?|いいですね。では次はどこに重点を置きますか？
@@ -18,7 +17,6 @@ aiChatRevenueSummary|上个月营收 ¥1,250，环比增长 12.5%，上升趋势
 中国|China|中国
 乐观更新|Optimistic updates|楽観的更新
 乐观更新指南|Optimistic update guide|楽観的更新ガイド
-productImageType|仅支持 .jpg、.jpeg、.png、.webp 格式。|Only .jpg, .jpeg, .png and .webp are supported.|.jpg、.jpeg、.png、.webp 形式のみ対応しています。
 今天想推进哪件事？|What do you want to move forward today?|今日は何を進めたいですか？
 任务标题|Task title|タスク名
 任务标题…|Task title…|タスク名…
@@ -37,9 +35,7 @@ productImageType|仅支持 .jpg、.jpeg、.png、.webp 格式。|Only .jpg, .jpe
 再次输入密码|Re-enter password|パスワードを再入力
 写操作在 onMutate 里先改本地缓存，请求失败则回滚到上一次状态，请求结束后让查询失效并重新拉取。|Writes patch the local cache in onMutate first, roll back on failure, and invalidate the query afterwards to refetch.|書き込みは onMutate でローカルキャッシュを先に更新し、失敗時は直前の状態に戻し、完了後にクエリを無効化して再取得します。
 出了点问题。|Something went wrong.|問題が発生しました。
-创建商品失败，请重试。|Failed to create the product. Please try again.|商品の作成に失敗しました。もう一度お試しください。
 创建用户失败，请重试。|Failed to create the user. Please try again.|ユーザーの作成に失敗しました。もう一度お試しください。
-删除商品失败|Failed to delete the product|商品の削除に失敗しました
 删除用户失败|Failed to delete the user|ユーザーの削除に失敗しました
 加利福尼亚|California|カリフォルニア
 加拿大|Canada|カナダ
@@ -52,15 +48,7 @@ productImageType|仅支持 .jpg、.jpeg、.png、.webp 格式。|Only .jpg, .jpe
 可随时增删的行|Rows that can be added or removed at any time|いつでも追加・削除できる行
 名字至少 2 个字符|The name must be at least 2 characters|名前は 2 文字以上で入力してください
 名称|Name|名称
-商品包含这些字段：名称（必填）、描述（选填）、价格（数字）、分类（用于归类）、商品图片（上传照片）。新增和修改时都可编辑。|A product has these fields: name (required), description (optional), price (number), category (for grouping) and image (upload a photo). All are editable when creating or editing.|商品には次の項目があります：名称（必須）、説明（任意）、価格（数値）、カテゴリ（分類用）、商品画像（写真をアップロード）。作成時・編集時ともに編集できます。
-商品名称至少 2 个字符。|The product name must be at least 2 characters.|商品名は 2 文字以上で入力してください。
-商品图片|Product image|商品画像
-商品已创建|Product created|商品を作成しました
-商品已删除|Product deleted|商品を削除しました
-商品已更新|Product updated|商品を更新しました
-商品描述至少 10 个字符。|The product description must be at least 10 characters.|商品説明は 10 文字以上で入力してください。
-商品页与用户页的区别|Differences between the products and users pages|商品ページとユーザーページの違い
-商品页用来维护商品台账。表格支持服务端排序、筛选、分页和搜索，点右上角「新增商品」可以建档。|The products page maintains the product ledger. The table supports server-side sorting, filtering, pagination and search; click "New product" at the top right to create one.|商品ページは商品台帳を管理します。表はサーバーサイドの並べ替え、絞り込み、ページ送り、検索に対応しており、右上の「商品を追加」から登録できます。
+客户端取数流程|Client-side fetching flow|クライアント取得フロー
 回访客户|Returning customers|リピート顧客
 团队人数|Team size|チーム人数
 团队信息|Team information|チーム情報
@@ -71,8 +59,6 @@ productImageType|仅支持 .jpg、.jpeg、.png、.webp 格式。|Only .jpg, .jpe
 图书文具|Books & stationery|書籍・文房具
 图片|Image|画像
 在下方修改用户信息。|Edit the user information below.|下の欄でユーザー情報を編集します。
-在操作菜单里选择「删除」，确认后该商品会从台账中移除。删除不可恢复，请谨慎操作。|Choose "Delete" in the actions menu; once confirmed the product is removed from the ledger. Deletion cannot be undone, so proceed with care.|操作メニューから「削除」を選び、確認すると商品は台帳から削除されます。削除は元に戻せませんのでご注意ください。
-在表格里点某一行的操作菜单，选择「编辑」即可修改该商品信息。提交后自动保存，并刷新列表缓存。|Click the actions menu on a row and choose "Edit" to change the product. Changes are saved automatically and the list cache is refreshed.|表の行の操作メニューから「編集」を選ぶと商品情報を変更できます。送信後は自動保存され、一覧のキャッシュが更新されます。
 基本信息|Basic information|基本情報
 填写下面的信息以创建新用户。|Fill in the information below to create a new user.|以下の情報を入力して新しいユーザーを作成します。
 填写商品名称、分类和价格。|Enter the product name, category and price.|商品名、カテゴリ、価格を入力してください。
@@ -119,7 +105,6 @@ productImageType|仅支持 .jpg、.jpeg、.png、.webp 格式。|Only .jpg, .jpe
 提交前请核对下面的信息。|Please check the information below before submitting.|送信前に以下の内容をご確認ください。
 搜料子 / 方法 / 编号|Search fiber / method / number|素材・方法・番号を検索
 搜料子，如 涤棉 / 羊绒|Search a fiber, e.g. polyester-cotton / cashmere|素材を検索（例：ポリエステル綿 / カシミヤ）
-搜索商品…|Search products…|商品を検索…
 搜索图标…|Search icons…|アイコンを検索…
 搜索用户…|Search users…|ユーザーを検索…
 操作已成功完成！|Operation completed successfully!|操作が完了しました！
@@ -135,7 +120,6 @@ productImageType|仅支持 .jpg、.jpeg、.png、.webp 格式。|Only .jpg, .jpe
 既然增长主要靠回访客户，建议把重心转向新客获取——本期新客下滑约 20%。做一个老带新激励，或一次小范围定向投放，就能把漏斗补回来，投入也不大。|Since growth relies mainly on returning customers, I'd shift focus to new-customer acquisition — new customers dropped about 20% this period. A referral incentive or a small targeted campaign would recover the funnel at low cost.|成長が主にリピート顧客によるものであれば、新規獲得に軸足を移すことをおすすめします。今期は新規が約 20% 減っています。紹介施策か小規模なターゲティング広告で、低コストでファネルを戻せます。
 是下拉里显示的中文名，|is the Chinese name shown in the dropdown,|はドロップダウンに表示される中国語名です。
 显示|Show|表示
-更新商品失败，请重试。|Failed to update the product. Please try again.|商品の更新に失敗しました。もう一度お試しください。
 更新用户失败，请重试。|Failed to update the user. Please try again.|ユーザーの更新に失敗しました。もう一度お試しください。
 曼彻斯特|Manchester|マンチェスター
 最多 100 人|Up to 100 people|最大 100 人
@@ -167,7 +151,6 @@ productImageType|仅支持 .jpg、.jpeg、.png、.webp 格式。|Only .jpg, .jpe
 点一下就能看到各种提示样式。|Click to see each toast style.|クリックすると各トーストのスタイルを確認できます。
 点一行看详情|Click a row for details|行をクリックで詳細表示
 点列头可以排序；用工具栏的筛选控件按名称、分类过滤；底部分页切换页码；搜索框支持模糊匹配。|Click a column header to sort; use the toolbar filters to narrow by name or category; switch pages at the bottom; the search box supports fuzzy matching.|列見出しで並べ替え、ツールバーの絞り込みで名称やカテゴリで抽出、下部でページを切り替え、検索欄はあいまい検索に対応します。
-点页头的「新增商品」进入表单，填写名称、描述、价格、分类，并上传商品图片。标 * 的字段为必填。|Click "New product" in the page header to open the form, then fill in the name, description, price and category and upload an image. Fields marked * are required.|ヘッダーの「商品を追加」からフォームを開き、名称・説明・価格・カテゴリを入力して画像をアップロードします。＊印は必須項目です。
 烹饪|Cooking|料理
 玩具乐器|Toys & instruments|おもちゃ・楽器
 现行占比|Share of current|現行の割合
@@ -208,7 +191,6 @@ productImageType|仅支持 .jpg、.jpeg、.png、.webp 格式。|Only .jpg, .jpe
 该用户名已被占用|This username is taken|このユーザー名は既に使われています
 详细描述|Detailed description|詳細説明
 说说你的想法…|Tell us what you think…|ご意見をお聞かせください…
-请上传商品图片。|Please upload a product image.|商品画像をアップロードしてください。
 请先选择国家/地区|Please select a country / region first|先に国・地域を選択してください
 请再次输入密码|Please re-enter the password|パスワードをもう一度入力してください
 请填写任务标题。|Please enter a task title.|タスク名を入力してください。
@@ -358,7 +340,6 @@ Tabler 图标|Tabler icons|Tabler アイコン
 身高|Height|身長
 + 新建任务|+ New task|＋新規タスク
 1 个文件（不超过 5 MB）|1 file (up to 5 MB)|1ファイル（5MBまで）
-productWatchSpec|1.9 英寸屏幕，支持心率与睡眠监测，续航 14 天。|1.9-inch display with heart-rate and sleep tracking, 14-day battery.|1.9インチ画面、心拍と睡眠モニタリング対応、14日間バッテリー。
 380 克重纯棉面料，落肩版型，四色可选。|380 gsm pure cotton with a drop shoulder, four colours.|380gのコットン素材、ドロップショルダー、4色展開。
 USB-C 十一合一扩展坞|USB-C 11-in-1 docking station|USB-C 11-in-1 ドッキングステーション
 一般 3 到 5 个工作日，具体看开户行。24 小时内你应该就能看到一笔待入账的金额。还有其他需要帮忙的吗？|Usually 3 to 5 business days, depending on the bank. You should see a pending credit within 24 hours. Anything else I can help with?|通常3〜5営業日、銀行によります。24時間以内に入金予定の金額が表示されるはずです。他にご質問はありますか？
@@ -484,9 +465,9 @@ USB-C 十一合一扩展坞|USB-C 11-in-1 docking station|USB-C 11-in-1 ドッ�
 请填写名字|Enter a first name|名を入力してください
 请填写姓氏|Enter a last name|姓を入力してください
 分页、搜索、角色筛选都通过 nuqs 同步到地址栏。useDataTable 负责表格状态，并在更新地址栏前对筛选做防抖。地址变了，查询键里的筛选条件也随之变化，React Query 会自动重新取数。|Pagination, search, and role filters all sync to the URL through nuqs. useDataTable owns the table state and debounces filter changes before updating the URL. When the URL changes, the filters in the query key change too, so React Query refetches automatically.|ページネーション、検索、役割フィルターはすべて nuqs で URL に同期されます。useDataTable がテーブル状態を管理し、URL を更新する前にフィルターをデバウンスします。URL が変わるとクエリキーのフィルターも変わり、React Query が自動的に再取得します。
-商品页：查询参数 → 服务端取数 → 作为 props 传给客户端表格。用户页：查询参数 → 服务端预取 → HydrationBoundary → 客户端 useSuspenseQuery。用户页这套写法可以做后台刷新、跨组件共享缓存和乐观更新。|Products page: search params → server fetch → passed as props to the client table. Users page: search params → server prefetch → HydrationBoundary → client useSuspenseQuery. The users-page pattern supports background refetching, cache sharing across components, and optimistic updates.|商品ページ：検索パラメータ → サーバー取得 → props としてクライアントテーブルへ。ユーザーページ：検索パラメータ → サーバープリフェッチ → HydrationBoundary → クライアントの useSuspenseQuery。ユーザーページの方式はバックグラウンド再取得、コンポーネント間のキャッシュ共有、楽観的更新に対応できます。
+查询参数 → 服务端预取 → HydrationBoundary → 客户端 useSuspenseQuery。这套写法可以做后台刷新、跨组件共享缓存和乐观更新。|Search params → server prefetch → HydrationBoundary → client useSuspenseQuery. This pattern supports background refetching, cache sharing across components, and optimistic updates.|検索パラメータ → サーバープリフェッチ → HydrationBoundary → クライアントの useSuspenseQuery。この方式はバックグラウンド再取得、コンポーネント間のキャッシュ共有、楽観的更新に対応できます。
 usersServerHydration|服务端组件通过 searchParamsCache 读取查询参数，拼出筛选条件后调用 queryClient.query()；脱水状态交给 HydrationBoundary，客户端一开始就有缓存。客户端用同一套参数调用 useSuspenseQuery。|The server component reads search params through searchParamsCache, builds the filters, and calls queryClient.query(); the dehydrated state goes to HydrationBoundary, so the client starts with a warm cache. The client calls useSuspenseQuery with the same params.|サーバーコンポーネントは searchParamsCache で検索パラメータを読み取り、フィルターを組み立てて queryClient.query() を呼びます。脱水された状態は HydrationBoundary に渡され、クライアントは最初からキャッシュを持ちます。クライアントは同じパラメータで useSuspenseQuery を呼びます。
-本页演示 React Query 的客户端取数，配合 nuqs 把筛选条件写进地址栏，和商品页的服务端取数是两种写法。两页共用同一套 DataTable、useDataTable 和 nuqs 状态。|This page demonstrates client-side fetching with React Query, using nuqs to keep filters in the URL — a different approach from the products page's server-side fetching. Both pages share the same DataTable, useDataTable, and nuqs state.|このページは React Query によるクライアント取得を紹介し、nuqs でフィルターを URL に保持します。商品ページのサーバー取得とは異なる方式です。両ページは同じ DataTable、useDataTable、nuqs 状態を共有します。
+本页演示 React Query 的客户端取数，配合 nuqs 把筛选条件写进地址栏，并使用 DataTable、useDataTable 和 nuqs 状态。|This page demonstrates client-side fetching with React Query, using nuqs to keep filters in the URL, along with DataTable, useDataTable, and nuqs state.|このページは React Query によるクライアント取得を紹介し、nuqs でフィルターを URL に保持し、DataTable、useDataTable、nuqs 状態を使用します。
 数据质量看板|Data quality dashboard|データ品質ダッシュボード
 字段填充率、检测路线缺口与待核换版条目一屏可见，帮助判断演练数据的完整度。|Field fill rates, testing-route gaps, and items pending re-version review in one view, to judge how complete the drill data is.|フィールド充填率、検査ルートの不足、改版待ちの項目を一画面で確認し、演習データの完全性を判断します。
 字段填充率|Field fill rate|フィールド充填率
@@ -549,10 +530,8 @@ usersServerHydration|服务端组件通过 searchParamsCache 读取查询参数�
 新成员加入|New member joined|新しいメンバーが参加しました
 陈晓已经加入研发空间。|Chen Xiao joined the R&D workspace.|陳晓が研究開発ワークスペースに参加しました。
 查看空间|View workspace|ワークスペースを表示
-「专业版仪表盘」已加入商品目录。|“Pro Dashboard” was added to the catalog.|「プロダッシュボード」がカタログに追加されました。
 账单周期已更新|Billing cycle updated|請求サイクルが更新されました
 专业版已续订，下次出账时间为 2026 年 4 月 24 日。|Pro plan renewed; next billing date is April 24, 2026.|プロプランを更新しました。次回請求日は2026年4月24日です。
-查看商品|View product|商品を表示
 查看账单|View billing|請求を表示
 有新任务分配给你|A new task is assigned to you|新しいタスクが割り当てられました
 看板上「首页数据图表」已指派给你。|“Homepage chart” on the board is assigned to you.|ボードの「ホーム画面のグラフ」があなたに割り当てられました。

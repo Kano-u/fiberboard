@@ -50,7 +50,7 @@ export const initialConversations: Conversation[] = [
         id: 'api-1',
         sender: 'user',
         author: '我',
-        text: '调用 /api/products 的时候一直报 429 限流，我们每分钟才 50 个请求。',
+        text: '调用 /api/standards 的时候一直报 429 限流，我们每分钟才 50 个请求。',
         timestamp: '09:15'
       },
       {

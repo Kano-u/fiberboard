@@ -116,7 +116,6 @@ The project follows a feature-based folder structure designed for scalability in
 ├── app/                    # Next.js App Router
 │   ├── dashboard/         # Dashboard routes
 │   │   ├── overview/      # Parallel routes (@area_stats, @bar_stats, etc.)
-│   │   ├── product/       # Product management pages
 │   │   ├── kanban/        # Kanban board page
 │   │   ├── chat/          # Messaging page
 │   │   ├── ai-chat/       # AI chat streaming demo
@@ -138,15 +137,6 @@ The project follows a feature-based folder structure designed for scalability in
 │
 ├── features/              # Feature-based modules
 │   ├── overview/          # Dashboard analytics
-│   ├── products/          # Product management (React Query + nuqs)
-│   │   ├── api/
-│   │   │   ├── types.ts   # Type contract (response shapes, filters, payloads)
-│   │   │   ├── data.ts    # Server-only data access (swap for your backend)
-│   │   │   ├── service.ts # Browser calls to /api/products
-│   │   │   └── queries.ts # entityQueries (reads) + entityMutations (writes)
-│   │   ├── components/    # Listing, form, table components
-│   │   ├── schemas/       # Zod schemas
-│   │   └── constants/     # Filter options
 │   ├── users/             # User management (React Query + nuqs)
 │   │   ├── api/           # Same pattern: types.ts, data.ts, service.ts, queries.ts
 │   │   └── components/    # Listing, table components

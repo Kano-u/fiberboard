@@ -15,7 +15,6 @@ const segmentTitles: Record<string, string> = {
   standards: '纤检对照台',
   'ai-query': 'AI 问答',
   accounts: '用户与权限',
-  product: '商品管理',
   users: '用户管理',
   kanban: '任务看板',
   chat: '消息',
@@ -37,11 +36,7 @@ const segmentTitles: Record<string, string> = {
 
 // This allows to add custom title as well
 const routeMapping: Record<string, BreadcrumbItem[]> = {
-  '/dashboard': [{ title: '仪表盘', link: '/dashboard' }],
-  '/dashboard/product': [
-    { title: '仪表盘', link: '/dashboard' },
-    { title: '商品管理', link: '/dashboard/product' }
-  ]
+  '/dashboard': [{ title: '仪表盘', link: '/dashboard' }]
   // Add more custom mappings as needed
 };
 

@@ -83,7 +83,7 @@ function matchesPath(pathname: string, url: string) {
 }
 
 // The current page's nav link: the longest URL that matches, so /dashboard/workspaces/team
-// highlights Teams only, not Workspaces too, while /dashboard/product/1 still highlights Product.
+// highlights Teams only, not Workspaces too.
 function getActiveUrl(pathname: string, groups: NavGroup[]) {
   const urls = groups.flatMap((group) =>
     group.items.flatMap((item) => [item.url, ...(item.items ?? []).map((child) => child.url)])

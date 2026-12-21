@@ -11,7 +11,6 @@ RAW = r"""
 纤检对照台|Fiber inspection console|繊維検査コンソール
 AI 问答|AI Q&A|AI質問応答
 AI 对话|AI chat|AIチャット
-商品管理|Products|商品管理
 用户管理|Users|ユーザー管理
 用户与权限|Users & permissions|ユーザーと権限
 任务看板|Kanban|カンバン
@@ -31,7 +30,6 @@ AI 对话|AI chat|AIチャット
 开发者选项|Developer options|開発者オプション
 系统|System|システム
 概览|Overview|概要
-商品详情|Product details|商品詳細
 设置|Settings|設定
 关于|About|について
 通用|General|一般
@@ -55,7 +53,6 @@ AI 对话|AI chat|AIチャット
 新增用户|Add user|ユーザーを追加
 创建用户|Create user|ユーザーを作成
 创建商品|Create product|商品を作成
-编辑商品|Edit product|商品を編集
 提交意见|Submit feedback|フィードバックを送信
 提交表单|Submit form|フォームを送信
 重置|Reset|リセット
@@ -295,7 +292,6 @@ English|English|英語
 覆盖各种字段类型的完整表单示例。|A complete form example covering all field types.|あらゆるフィールドタイプを網羅した完全なフォーム例。
 多步骤向导式表单示例。|A multi-step wizard form example.|複数ステップのウィザードフォーム例。
 把表单放进抽屉和弹窗，提交按钮放在面板外面。|Put forms in a sheet or dialog, with the submit button outside the panel.|フォームをドロワーやダイアログに入れ、送信ボタンをパネル外に配置します。
-维护商品台账（React Query + nuqs 表格示例）。|Manage the product ledger (React Query + nuqs table demo).|商品台帳を管理（React Query + nuqs テーブルの例）。
 服务端预取 + 客户端水合 + Suspense 查询的完整示例。|A complete example of server prefetch + client hydration + Suspense queries.|サーバープリフェッチ + クライアントハイドレーション + Suspenseクエリの完全な例。
 维护用户列表（React Query + nuqs 表格示例）。|Manage the user list (React Query + nuqs table demo).|ユーザー一覧を管理（React Query + nuqs テーブルの例）。
 开发者选项已解锁|Developer options unlocked|開発者オプションが有効になりました
@@ -373,10 +369,6 @@ English|English|英語
 侧边栏|Sidebar|サイドバー
 加载中|Loading|読み込み中
 关闭提示|Dismiss|閉じる
-商品管理说明|Product management guide|商品管理ガイド
-新增商品文档|Add product documentation|商品追加ドキュメント
-编辑商品说明|Edit product guide|商品編集ガイド
-删除商品|Delete product|商品を削除
 删除规则|Deletion rules|削除ルール
 表格能力|Table features|テーブル機能
 表格功能说明|Table feature guide|テーブル機能ガイド
