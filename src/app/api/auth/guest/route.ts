@@ -37,7 +37,8 @@ export async function GET(request: NextRequest) {
   try {
     const { token } = await startGuestSession();
     const next = safeNextPath(request.nextUrl.searchParams.get('next'), '/dashboard/overview');
-    const response = NextResponse.redirect(new URL(next, request.nextUrl));
+    // 反向代理下 Next 的 request.nextUrl 会落到内部 localhost:3001，用相对 Location 保留外层域名。
+    const response = new NextResponse(null, { status: 307, headers: { Location: next } });
     applySessionCookie(response, token, request);
     return response;
   } catch {
