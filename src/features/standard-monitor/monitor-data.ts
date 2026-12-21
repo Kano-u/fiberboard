@@ -2,7 +2,7 @@ import 'server-only';
 
 import { ProxyAgent, fetch as undiciFetch } from 'undici';
 
-export type MonitorStatus = '现行' | '即将实施' | '已废止' | '有新版';
+export type MonitorStatus = '现行' | '即将实施' | '已废止';
 
 export type MonitoredStandard = {
   standardNo: string;
@@ -10,13 +10,11 @@ export type MonitoredStandard = {
   currentVersion: string;
   status: MonitorStatus;
   result: string;
-  changeNote?: string;
 };
 
 export type MonitorCheckRecord = {
   date: string;
   time: string;
-  kind: 'update' | 'unchanged';
   summary: string;
 };
 
@@ -52,9 +50,8 @@ const STANDARDS: MonitoredStandard[] = [
     standardNo: 'GB/T 2910.101',
     title: '纺织品 定量化学分析 第101部分：大豆蛋白复合纤维与某些其他纤维的混合物',
     currentVersion: '2009',
-    status: '有新版',
-    result: '发现新版',
-    changeNote: 'GB/T 2910.101-2026 已发布，2027-05-01 实施'
+    status: '现行',
+    result: '无变化'
   },
   {
     standardNo: 'GB/T 2910.20',
@@ -89,9 +86,8 @@ const STANDARDS: MonitoredStandard[] = [
     standardNo: 'GB/T 45042',
     title: '纺织品 定量化学分析 聚丙烯腈预氧化纤维与某些其他纤维的混合物',
     currentVersion: '2024',
-    status: '即将实施',
-    result: '无变化',
-    changeNote: '新版将于 2027-01-01 实施'
+    status: '现行',
+    result: '无变化'
   },
   {
     standardNo: 'GB/T 45512',
@@ -104,9 +100,8 @@ const STANDARDS: MonitoredStandard[] = [
     standardNo: 'GB/T 33269',
     title: '纺织品 聚酯纤维混合物定量分析 核磁共振法',
     currentVersion: '2016',
-    status: '已废止',
-    result: '无变化',
-    changeNote: '已由新版标准替代'
+    status: '现行',
+    result: '无变化'
   }
 ];
 
@@ -130,32 +125,11 @@ export function getStandardMonitorData(): StandardMonitorData {
   const tomorrow = daysAgo(-1);
   const started = daysAgo(4);
 
-  const checks: MonitorCheckRecord[] = [
-    {
-      date: formatMonthDay(daysAgo(3)),
-      time: '01:00',
-      kind: 'unchanged',
-      summary: '8 项标准均无变化'
-    },
-    {
-      date: formatMonthDay(daysAgo(2)),
-      time: '01:00',
-      kind: 'unchanged',
-      summary: '8 项标准均无变化'
-    },
-    {
-      date: formatMonthDay(daysAgo(1)),
-      time: '01:00',
-      kind: 'update',
-      summary: '发现新版：GB/T 2910.101-2026 已发布，2027-05-01 实施'
-    },
-    {
-      date: formatMonthDay(today),
-      time: '01:00',
-      kind: 'unchanged',
-      summary: '8 项标准均无变化'
-    }
-  ];
+  const checks: MonitorCheckRecord[] = [0, 1, 2, 3].map((offset) => ({
+    date: formatMonthDay(daysAgo(3 - offset)),
+    time: '01:00',
+    summary: `${STANDARDS.length} 项标准均无变化`
+  }));
 
   return {
     monitoredDays: 4,
@@ -167,7 +141,7 @@ export function getStandardMonitorData(): StandardMonitorData {
     nextCheckDate: formatMonthDay(tomorrow),
     standards: STANDARDS,
     checks,
-    updateCount: 1
+    updateCount: 0
   };
 }
 

@@ -24,12 +24,11 @@ import type { MonitorArticles, MonitorStatus, StandardMonitorData } from '../mon
 const STATUS_CLASS: Record<MonitorStatus, string> = {
   现行: 'border-success/20 bg-success/10 text-success',
   即将实施: 'border-brand-yellow/20 bg-brand-yellow/10 text-brand-yellow',
-  已废止: '',
-  有新版: ''
+  已废止: ''
 };
 
 function StatusBadge({ status }: { status: MonitorStatus }) {
-  const variant = status === '已废止' ? 'destructive' : status === '有新版' ? 'default' : 'outline';
+  const variant = status === '已废止' ? 'destructive' : 'outline';
   return (
     <Badge variant={variant} className={STATUS_CLASS[status]}>
       <T>{status}</T>
@@ -163,11 +162,6 @@ function StandardsTable({ data }: { data: StandardMonitorData }) {
                     <span className='text-xs leading-relaxed'>
                       <T>{standard.title}</T>
                     </span>
-                    {standard.changeNote && (
-                      <span className='text-muted-foreground text-[11px]'>
-                        <T>{standard.changeNote}</T>
-                      </span>
-                    )}
                   </div>
                 </TableCell>
                 <TableCell className='whitespace-nowrap tabular-nums'>
@@ -211,12 +205,7 @@ function CheckTimeline({ data }: { data: StandardMonitorData }) {
           {data.checks.toReversed().map((check, index) => (
             <li key={`${check.date}-${check.time}`} className='relative flex gap-3'>
               <div className='flex flex-col items-center'>
-                <span
-                  className={cn(
-                    'mt-1 size-2.5 shrink-0 rounded-full',
-                    check.kind === 'update' ? 'bg-brand-yellow' : 'bg-success'
-                  )}
-                />
+                <span className='bg-success mt-1 size-2.5 shrink-0 rounded-full' />
                 {index < data.checks.length - 1 && <span className='bg-border mt-1 w-px flex-1' />}
               </div>
               <div className='flex min-w-0 flex-col gap-0.5 pb-1'>
@@ -224,18 +213,9 @@ function CheckTimeline({ data }: { data: StandardMonitorData }) {
                   <span className='font-medium tabular-nums'>
                     {check.date} {check.time}
                   </span>
-                  {check.kind === 'update' ? (
-                    <Badge
-                      variant='outline'
-                      className='border-brand-yellow/20 bg-brand-yellow/10 text-brand-yellow'
-                    >
-                      <T>发现更新</T>
-                    </Badge>
-                  ) : (
-                    <span className='text-muted-foreground'>
-                      <T>无变化</T>
-                    </span>
-                  )}
+                  <span className='text-muted-foreground'>
+                    <T>无变化</T>
+                  </span>
                 </div>
                 <span className='text-muted-foreground text-xs leading-relaxed'>
                   <T>{check.summary}</T>
@@ -338,13 +318,7 @@ export default function StandardMonitorDashboard({
           hint={`自 ${data.startedAt} 开始监控`}
           tone='good'
         />
-        <KpiCard
-          label='发现更新'
-          value={data.updateCount}
-          suffix='项'
-          hint='GB/T 2910.101 发布 2026 新版'
-          tone='warn'
-        />
+        <KpiCard label='发现更新' value={data.updateCount} suffix='项' hint='近 4 天检测均无变化' />
         <KpiCard
           label='最近检测'
           value={data.lastCheckDate}
