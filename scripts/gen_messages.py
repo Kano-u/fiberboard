@@ -10,10 +10,8 @@ RAW = r"""
 数据概览|Data overview|データ概要
 纤检对照台|Fiber inspection console|繊維検査コンソール
 AI 问答|AI Q&A|AI質問応答
-AI 对话|AI chat|AIチャット
 用户管理|Users|ユーザー管理
 用户与权限|Users & permissions|ユーザーと権限
-任务看板|Kanban|カンバン
 消息|Messages|メッセージ
 组件示例|Component examples|コンポーネント例
 表单|Forms|フォーム
@@ -358,8 +356,6 @@ English|English|英語
 表格|Table|テーブル
 关闭信息面板|Close info panel|情報パネルを閉じる
 信息栏|Info panel|情報パネル
-滚动到底部|Scroll to bottom|一番下へスクロール
-滚动到顶部|Scroll to top|一番上へスクロール
 刚刚|Just now|たった今
 标为已读|Mark as read|既読にする
 分页|Pagination|ページネーション
@@ -378,20 +374,8 @@ English|English|英語
 用户创建成功|User created|ユーザーを作成しました
 用户更新成功|User updated|ユーザーを更新しました
 用户删除成功|User deleted|ユーザーを削除しました
-就绪|Ready|準備完了
 已提交|Submitted|送信済み
-输出中|Streaming|出力中
 出错|Error|エラー
-调用失败|Call failed|呼び出し失敗
-已调用|Called|呼び出し済み
-正在输出|Streaming|出力中
-演示结束|Demo finished|デモ終了
-发布助手|Publish assistant|アシスタントを公開
-预设脚本演示 · 通过 useChat 流式输出|Scripted demo · streamed via useChat|スクリプトデモ · useChatでストリーミング
-点击下方按钮，把这段对话流式播放出来。|Click the button below to play this conversation as a stream.|下のボタンでこの会話をストリーミング再生できます。
-正在思考…|Thinking…|考えています…
-重新开始|Restart|再開
-发送下一条|Send next|次を送信
 与|with|との
 的对话|conversation|会話
 发起语音通话|Start voice call|音声通話を開始

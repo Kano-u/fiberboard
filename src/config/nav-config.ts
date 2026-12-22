@@ -120,15 +120,6 @@ export const navGroups: NavGroup[] = [
         access: { role: 'superadmin' }
       },
       {
-        title: '任务看板',
-        url: '/dashboard/kanban',
-        icon: 'kanban',
-        shortcut: ['k', 'k'],
-        isActive: false,
-        items: [],
-        developerFeature: 'kanban'
-      },
-      {
         title: '消息',
         url: '/dashboard/chat',
         icon: 'chat',
@@ -136,15 +127,6 @@ export const navGroups: NavGroup[] = [
         isActive: false,
         items: [],
         developerFeature: 'chat'
-      },
-      {
-        title: 'AI 对话',
-        url: '/dashboard/ai-chat',
-        icon: 'sparkles',
-        shortcut: ['a', 'i'],
-        isActive: false,
-        items: [],
-        developerFeature: 'aiChat'
       }
     ]
   },

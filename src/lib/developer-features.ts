@@ -2,14 +2,7 @@
 // 开发者功能清单（客户端 / 服务端共用，唯一真源）
 // ============================================================
 
-export const DEVELOPER_FEATURE_KEYS = [
-  'kanban',
-  'chat',
-  'aiChat',
-  'forms',
-  'reactQuery',
-  'icons'
-] as const;
+export const DEVELOPER_FEATURE_KEYS = ['chat', 'forms', 'reactQuery', 'icons'] as const;
 
 export type DeveloperFeature = (typeof DEVELOPER_FEATURE_KEYS)[number];
 
@@ -21,20 +14,10 @@ export interface DeveloperFeatureMeta {
 }
 
 export const DEVELOPER_FEATURE_META: Record<DeveloperFeature, DeveloperFeatureMeta> = {
-  kanban: {
-    title: '任务看板',
-    description: '拖拽式任务看板示例',
-    route: '/dashboard/kanban'
-  },
   chat: {
     title: '消息',
     description: '即时通讯界面示例',
     route: '/dashboard/chat'
-  },
-  aiChat: {
-    title: 'AI 对话',
-    description: '脚本化流式对话示例',
-    route: '/dashboard/ai-chat'
   },
   forms: {
     title: '表单',

@@ -204,7 +204,7 @@ export function DeveloperSettingsSection({
           <AlertDialogHeader>
             <AlertDialogTitle>{t('退出开发者模式？')}</AlertDialogTitle>
             <AlertDialogDescription>
-              {t('退出后六项开发功能会全部关闭并隐藏入口，再次点击版本号 5 次可重新解锁。')}
+              {t('退出后四项开发功能会全部关闭并隐藏入口，再次点击版本号 5 次可重新解锁。')}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

@@ -117,17 +117,9 @@ const DOC_RULES = {
     { file: 'Dockerfile', lines: ['ARG NEXT_PUBLIC_SENTRY'] },
     { file: 'docs/deployment.md', lines: ['- `SENTRY_*` variables', 'Sentry source maps'] }
   ],
-  kanban: [
-    { file: 'README.md', lines: ['| [Kanban Board](', '── kanban'] },
-    { file: 'AGENTS.md', lines: ['── kanban', '# Remove kanban board'] }
-  ],
   chat: [
     { file: 'README.md', lines: ['| [Chat](', '── chat'] },
     { file: 'AGENTS.md', lines: ['── chat', '# Remove messaging UI'] }
-  ],
-  'ai-chat': [
-    { file: 'README.md', lines: ['| [AI Chat](', '── ai-chat'] },
-    { file: 'AGENTS.md', lines: ['── ai-chat', '# Remove AI chat demo'] }
   ],
   notifications: [
     { file: 'README.md', lines: ['| [Notifications](', '── notifications'] },
@@ -192,31 +184,12 @@ const FEATURES = {
       '/dashboard/exclusive'
     ]
   },
-  kanban: {
-    name: 'Kanban (Drag & Drop task board)',
-    folders: ['src/app/dashboard/kanban', 'src/features/kanban'],
-    files: ['src/components/ui/kanban.tsx'],
-    dependencies: [
-      '@dnd-kit/core',
-      '@dnd-kit/modifiers',
-      '@dnd-kit/sortable',
-      '@dnd-kit/utilities'
-    ],
-    navItemsToRemove: ['/dashboard/kanban']
-  },
   chat: {
     name: 'Chat (Messaging UI)',
     folders: ['src/app/dashboard/chat', 'src/features/chat'],
     files: ['src/components/ui/file-preview.tsx'],
     dependencies: [],
     navItemsToRemove: ['/dashboard/chat']
-  },
-  'ai-chat': {
-    name: 'AI Chat (scripted useChat streaming demo)',
-    folders: ['src/app/dashboard/ai-chat', 'src/features/ai-chat'],
-    files: [],
-    dependencies: ['ai', '@ai-sdk/react', '@shadcn/helpers'],
-    navItemsToRemove: ['/dashboard/ai-chat']
   },
   notifications: {
     name: 'Notifications (Notification center & page)',
@@ -537,9 +510,8 @@ class FeatureCleanup {
   // the feature files still exist on disk, so survivors are computed as
   // "files not scheduled for deletion by the selected features".
   cleanConditionalDeps() {
-    // zustand: chat/kanban/notifications stores · motion: chat + the
-    // examples multi-step form · uuid: kanban store
-    const CONDITIONAL_DEPS = ['zustand', 'motion', 'uuid'];
+    // zustand: chat/notifications stores · motion: chat + the examples multi-step form
+    const CONDITIONAL_DEPS = ['zustand', 'motion'];
 
     const pkgPath = path.join(ROOT, 'package.json');
     if (!fs.existsSync(pkgPath)) return;
@@ -984,7 +956,7 @@ class FeatureCleanup {
   }
 
   // The notifications demo hardcodes links to other feature pages
-  // (/dashboard/workspaces, /dashboard/billing, /dashboard/kanban, …).
+  // (/dashboard/workspaces, /dashboard/billing, /dashboard/chat, …).
   // When those features are removed but notifications is kept, point the
   // now-dead links at a surviving route.
   remapNotificationLinks(removedUrls) {
@@ -1266,9 +1238,9 @@ Usage:
 
 Examples:
   node scripts/cleanup.js clerk
-  node scripts/cleanup.js kanban chat       # remove multiple at once
+  node scripts/cleanup.js chat notifications  # remove multiple at once
   node scripts/cleanup.js --interactive     # interactive mode
-  node scripts/cleanup.js --dry-run kanban  # preview without changing files
+  node scripts/cleanup.js --dry-run chat    # preview without changing files
   node scripts/cleanup.js --all             # remove all optional features
   node scripts/cleanup.js --list
   node scripts/cleanup.js --help

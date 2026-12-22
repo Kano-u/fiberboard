@@ -65,8 +65,8 @@ export default async function PageContainer({
   const description = pageDescription ? t(pageDescription) : '';
 
   return (
-    // The layout's page scroller is the only scroll container; flex-1 lets table, chat and
-    // kanban pages fill the panel while long pages simply grow and scroll
+    // The layout's page scroller is the only scroll container; flex-1 lets table and chat
+    // pages fill the panel while long pages simply grow and scroll
     <div className={cn('flex min-w-0 flex-1 flex-col', flush ? 'min-h-0' : 'p-4 md:p-6')}>
       {hasHeader && (
         <div className='skin-titleband mb-6 flex flex-wrap items-start justify-between gap-x-4 gap-y-3'>

@@ -116,9 +116,7 @@ The project follows a feature-based folder structure designed for scalability in
 ├── app/                    # Next.js App Router
 │   ├── dashboard/         # Dashboard routes
 │   │   ├── overview/      # Parallel routes (@area_stats, @bar_stats, etc.)
-│   │   ├── kanban/        # Kanban board page
 │   │   ├── chat/          # Messaging page
-│   │   ├── ai-chat/       # AI chat streaming demo
 │   │   ├── notifications/ # Notifications page
 │   ├── api/               # API routes (if any)
 │   ├── layout.tsx         # Root layout with providers
@@ -141,9 +139,7 @@ The project follows a feature-based folder structure designed for scalability in
 │   │   ├── api/           # Same pattern: types.ts, data.ts, service.ts, queries.ts
 │   │   └── components/    # Listing, table components
 │   ├── react-query-demo/  # React Query showcase (Pokemon API)
-│   ├── kanban/            # Kanban board with dnd-kit
 │   ├── chat/              # Messaging UI (conversations, bubbles, composer)
-│   ├── ai-chat/           # Scripted useChat streaming demo
 │   ├── notifications/     # Notification center & store
 │
 ├── config/                # Configuration files
@@ -571,17 +567,15 @@ A single `scripts/cleanup.js` file handles removal of optional features:
 node scripts/cleanup.js --interactive
 
 # Remove specific features
-node scripts/cleanup.js kanban          # Remove kanban board
 node scripts/cleanup.js chat            # Remove messaging UI
-node scripts/cleanup.js ai-chat         # Remove AI chat demo
 node scripts/cleanup.js notifications   # Remove notification center
 node scripts/cleanup.js themes          # Keep one theme, remove rest
 
 # Remove multiple at once
-node scripts/cleanup.js kanban chat notifications
+node scripts/cleanup.js chat notifications
 
 # Preview without changing files
-node scripts/cleanup.js --dry-run kanban
+node scripts/cleanup.js --dry-run chat
 
 # List all features
 node scripts/cleanup.js --list
@@ -636,7 +630,7 @@ export const Icons = {
 | --------------- | ----------------------------------------------------------------------------- |
 | General         | `check`, `close`, `search`, `settings`, `trash`, `spinner`, `info`, `warning` |
 | Navigation      | `chevronDown`, `chevronLeft`, `chevronRight`, `chevronUp`, `chevronsUpDown`   |
-| Layout          | `dashboard`, `kanban`, `panelLeft`                                            |
+| Layout          | `dashboard`, `panelLeft`                                                      |
 | User            | `user`, `account`, `profile`, `teams`                                         |
 | Communication   | `chat`, `notification`, `phone`, `video`, `send`                              |
 | Files           | `page`, `post`, `media`, `fileTypePdf`, `fileTypeDoc`                         |

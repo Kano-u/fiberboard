@@ -48,7 +48,6 @@ import {
   IconInfoCircle,
   IconItalic,
   IconLayoutDashboard,
-  IconLayoutKanban,
   IconLayoutSidebar,
   IconLayoutSidebarLeftCollapse,
   IconLayoutSidebarLeftExpand,
@@ -132,7 +131,6 @@ export const Icons = {
   // Layout
   dashboard: IconLayoutDashboard,
   building: IconBuilding,
-  kanban: IconLayoutKanban,
   panelLeft: IconLayoutSidebar,
   panelLeftClose: IconLayoutSidebarLeftCollapse,
   panelLeftOpen: IconLayoutSidebarLeftExpand,
