@@ -28,6 +28,7 @@ import { SettingsDialog } from '@/components/layout/settings-dialog';
 import { navGroups } from '@/config/nav-config';
 import { filterSidebarHiddenNavGroups, useFilteredNavGroups } from '@/hooks/use-nav';
 import { useAuth } from '@/components/layout/auth-provider';
+import { logout } from '@/lib/auth/logout';
 import { hasPermission, ROLE_LABELS } from '@/lib/auth/constants';
 import { cn } from '@/lib/utils';
 import type { NavGroup, NavItem } from '@/types';
@@ -88,7 +89,7 @@ export default function AppSidebar() {
           </SidebarGroup>
         ))}
       </SidebarContent>
-      <SidebarFooter className={cn(railPadding, 'gap-1 pb-1')}>
+      <SidebarFooter className={cn(railPadding, 'hidden gap-1 pb-1 md:flex')}>
         <AboutDialog />
         <SettingsDialog />
         <NavUser />
@@ -257,15 +258,6 @@ function NavMainItem({ item, activeUrl }: { item: NavItem; activeUrl?: string })
       </CollapsibleContent>
     </Collapsible>
   );
-}
-
-async function logout() {
-  try {
-    await fetch('/api/auth/logout', { method: 'POST' });
-  } finally {
-    // 退出真实账号后回到游客模式：/ 无会话会自动走游客登录
-    window.location.href = '/';
-  }
 }
 
 function NavUser() {

@@ -25,6 +25,10 @@ const segmentTitles: Record<string, string> = {
   'standard-monitor': '标准监控',
   documents: '文档管理',
   developer: '开发者选项',
+  board: '看板',
+  me: '我的',
+  settings: '设置',
+  about: '关于',
   new: '新建'
 };
 

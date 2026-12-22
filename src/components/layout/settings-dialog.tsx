@@ -1,11 +1,8 @@
 'use client';
 
-import { useTheme } from 'next-themes';
-
 import { Icons } from '@/components/icons';
 import { useDeveloperAccess } from '@/components/layout/auth-provider';
 import { useThemeConfig } from '@/components/themes/active-theme';
-import { THEMES, themeSupportsDark } from '@/components/themes/theme.config';
 import {
   Dialog,
   DialogContent,
@@ -13,29 +10,17 @@ import {
   DialogHeader,
   DialogTitle
 } from '@/components/ui/dialog';
-import { Label } from '@/components/ui/label';
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue
-} from '@/components/ui/select';
 import { SidebarMenu, SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
-import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useSettingsDialog, type SettingsSection } from '@/lib/settings-dialog-store';
-import { startThemeTransition } from '@/lib/theme-transition';
 import { DeveloperSettingsSection } from '@/features/developer/components/developer-settings-section';
 import AiSettingsSection from '@/features/standards/ai-settings-section';
 import { SettingsDialogShittim } from './settings-dialog-shittim';
 import { SettingsManageSection } from './settings-manage-section';
+import { ThemeSettingsForm } from './theme-settings-form';
 
 import { T } from '@/i18n/T';
 import { useTranslations } from 'next-intl';
-const THEME_ITEMS = THEMES.map((theme) => ({ value: theme.value, label: theme.name }));
 
 const SECTIONS: { value: SettingsSection; label: string; icon: typeof Icons.palette }[] = [
   { value: 'theme', label: '主题', icon: Icons.palette },
@@ -150,79 +135,5 @@ export function SettingsDialog() {
         </DialogContent>
       )}
     </Dialog>
-  );
-}
-
-function ThemeSettingsForm() {
-  const t = useTranslations();
-  const { activeTheme, setActiveTheme } = useThemeConfig();
-  const { resolvedTheme, setTheme } = useTheme();
-
-  const supportsDark = themeSupportsDark(activeTheme);
-  const isDark = resolvedTheme === 'dark';
-
-  function handleThemeChange(value: string | null) {
-    if (value === null) return;
-    setActiveTheme(value);
-    if (!themeSupportsDark(value)) setTheme('light');
-  }
-
-  return (
-    <div className='flex flex-col gap-4'>
-      <div className='flex flex-col gap-1'>
-        <span className='text-sm font-medium'>
-          <T>主题</T>
-        </span>
-        <span className='text-muted-foreground text-xs'>
-          <T>选择界面皮肤与深浅配色</T>
-        </span>
-      </div>
-
-      <div className='flex flex-col gap-2'>
-        <Label htmlFor='settings-skin'>
-          <T>皮肤风格</T>
-        </Label>
-        <Select
-          items={THEME_ITEMS.map((item) => ({ ...item, label: t(item.label) }))}
-          value={activeTheme}
-          onValueChange={handleThemeChange}
-        >
-          <SelectTrigger id='settings-skin' className='w-full'>
-            <SelectValue placeholder={t('选择皮肤')} />
-          </SelectTrigger>
-          <SelectContent alignItemWithTrigger={false}>
-            <SelectGroup>
-              <SelectLabel>
-                <T>皮肤风格</T>
-              </SelectLabel>
-              {THEME_ITEMS.map((theme) => (
-                <SelectItem key={theme.value} value={theme.value}>
-                  {t(theme.label)}
-                </SelectItem>
-              ))}
-            </SelectGroup>
-          </SelectContent>
-        </Select>
-      </div>
-
-      <div className='border-border flex items-center justify-between gap-4 rounded-lg border p-3'>
-        <div className='flex flex-col gap-1'>
-          <Label htmlFor='settings-dark'>
-            <T>暗色模式</T>
-          </Label>
-          <span className='text-muted-foreground text-xs'>
-            {supportsDark ? '切换界面的深浅配色' : `${t('当前主题不支持暗色模式')}`}
-          </span>
-        </div>
-        <Switch
-          id='settings-dark'
-          checked={supportsDark && isDark}
-          disabled={!supportsDark}
-          onCheckedChange={(checked) =>
-            startThemeTransition(() => setTheme(checked ? 'dark' : 'light'))
-          }
-        />
-      </div>
-    </div>
   );
 }

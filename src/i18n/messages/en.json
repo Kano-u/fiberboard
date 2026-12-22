@@ -910,5 +910,13 @@
   "退出后剩余的开发功能会全部关闭并隐藏入口，再次点击版本号 5 次可重新解锁。": "The remaining developer feature will be turned off and the entry hidden. Click the version number 5 times to unlock again.",
   "已退出开发者模式": "Exited developer mode",
   "连续点击 5 次开启开发者选项": "Click 5 times to enable developer options",
-  "退出": "Exit"
+  "退出": "Exit",
+  "看板": "Board",
+  "我的": "Me",
+  "移动端导航": "Mobile navigation",
+  "选择要进入的模块": "Choose a module to open",
+  "主题、AI 与管理": "Theme, AI and management",
+  "版本信息与基础功能": "Version info and core features",
+  "查看系统与业务通知": "View system and business notifications",
+  "纤检对照台 · 纤维成分与检测标准查询助手": "Fiber Standards Workbench · Fiber composition and testing standards assistant"
 }

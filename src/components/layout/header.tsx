@@ -22,12 +22,16 @@ export default function Header() {
 
       <div className='flex shrink-0 items-center gap-1'>
         <SearchInput />
-        <ThemeModeToggle />
+        <div className='hidden md:block'>
+          <ThemeModeToggle />
+        </div>
         <div className='hidden sm:block'>
           <ThemeSelector />
         </div>
         <LanguageSelector />
-        <NotificationCenter />
+        <div className='hidden md:block'>
+          <NotificationCenter />
+        </div>
       </div>
       <LanguageShortcut />
     </header>

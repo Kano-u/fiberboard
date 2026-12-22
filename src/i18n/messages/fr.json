@@ -910,5 +910,13 @@
   "退出后剩余的开发功能会全部关闭并隐藏入口，再次点击版本号 5 次可重新解锁。": "La fonctionnalité développeur restante sera désactivée et l’entrée masquée. Cliquez à nouveau 5 fois sur le numéro de version pour le déverrouiller.",
   "已退出开发者模式": "Mode développeur quitté",
   "连续点击 5 次开启开发者选项": "Cliquer 5 fois pour activer les options développeur",
-  "退出": "Quitter"
+  "退出": "Quitter",
+  "看板": "Tableau",
+  "我的": "Moi",
+  "移动端导航": "Navigation mobile",
+  "选择要进入的模块": "Choisir un module à ouvrir",
+  "主题、AI 与管理": "Thème, IA et gestion",
+  "版本信息与基础功能": "Informations de version et fonctions de base",
+  "查看系统与业务通知": "Voir les notifications système et métier",
+  "纤检对照台 · 纤维成分与检测标准查询助手": "Poste de comparaison des fibres · Assistant de recherche sur la composition des fibres et les normes d'essai"
 }
