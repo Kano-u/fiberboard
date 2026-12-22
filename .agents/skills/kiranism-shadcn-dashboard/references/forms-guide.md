@@ -220,8 +220,6 @@ const Step2 = withFieldGroup({
 });
 ```
 
-Use the `useStepper` hook from `src/hooks/use-stepper.tsx` to manage step state.
-
 ---
 
 ## Advanced Patterns

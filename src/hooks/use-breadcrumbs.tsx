@@ -18,12 +18,6 @@ const segmentTitles: Record<string, string> = {
   users: '用户管理',
   chat: '消息',
   notifications: '通知中心',
-  forms: '表单',
-  basic: '基础表单',
-  'multi-step': '分步表单',
-  'sheet-form': '抽屉与弹窗',
-  advanced: '高级表单模式',
-  'react-query': '数据请求示例',
   'data-quality': '数据质量看板',
   institutions: '检测机构',
   'testing-services': '检测服务广场',
@@ -31,8 +25,6 @@ const segmentTitles: Record<string, string> = {
   'standard-monitor': '标准监控',
   documents: '文档管理',
   developer: '开发者选项',
-  elements: '组件示例',
-  icons: '图标',
   new: '新建'
 };
 

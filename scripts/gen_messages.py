@@ -13,15 +13,6 @@ AI 问答|AI Q&A|AI質問応答
 用户管理|Users|ユーザー管理
 用户与权限|Users & permissions|ユーザーと権限
 消息|Messages|メッセージ
-组件示例|Component examples|コンポーネント例
-表单|Forms|フォーム
-基础表单|Basic form|基本フォーム
-分步表单|Multi-step form|ステップフォーム
-抽屉与弹窗|Sheet & dialog|ドロワーとダイアログ
-抽屉与弹窗表单|Sheet & dialog form|ドロワーとダイアログフォーム
-高级表单模式|Advanced form patterns|高度なフォームパターン
-数据请求示例|Data fetching demo|データ取得例
-图标|Icons|アイコン
 账户|Account|アカウント
 通知中心|Notifications|通知センター
 登录|Sign in|ログイン
@@ -47,12 +38,8 @@ AI 问答|AI Q&A|AI質問応答
 保存中…|Saving…|保存中…
 删除|Delete|削除
 编辑|Edit|編集
-新增商品|Add product|商品を追加
 新增用户|Add user|ユーザーを追加
 创建用户|Create user|ユーザーを作成
-创建商品|Create product|商品を作成
-提交意见|Submit feedback|フィードバックを送信
-提交表单|Submit form|フォームを送信
 重置|Reset|リセット
 清除|Clear|クリア
 关闭|Close|閉じる
@@ -132,7 +119,6 @@ English|English|英語
 姓名|Name|氏名
 邮箱|Email|メール
 手机号|Phone|電話番号
-价格|Price|価格
 分类|Category|分類
 状态|Status|状態
 角色|Role|役割
@@ -144,22 +130,10 @@ English|English|英語
 普通用户|Regular user|一般ユーザー
 管理员|Administrator|管理者
 超级管理员|Super admin|スーパー管理者
-请选择分类|Select a category|カテゴリを選択
 请选择角色|Select a role|役割を選択
 请选择状态|Select a status|状態を選択
-请选择国家/地区|Select country/region|国/地域を選択
-请选择省份/地区|Select province/region|州/地域を選択
 请选择|Select|選択してください
 请选择有效的角色|Select a valid role|有効な役割を選択してください
-商品名称|Product name|商品名
-商品描述|Product description|商品説明
-请输入商品名称|Enter product name|商品名を入力
-请输入商品描述|Enter product description|商品説明を入力
-请填写价格|Enter a price|価格を入力
-商品名称至少 2 个字符|Product name must be at least 2 characters|商品名は2文字以上で入力してください
-商品描述至少 10 个字符|Product description must be at least 10 characters|商品説明は10文字以上で入力してください
-价格必须大于 0|Price must be greater than 0|価格は0より大きくしてください
-商品创建成功！|Product created successfully!|商品を作成しました！
 显示名|Display name|表示名
 请先配置密钥|Please configure the API key first|まずAPIキーを設定してください
 模型服务商|Model provider|モデルプロバイダー
@@ -191,64 +165,11 @@ English|English|英語
 暂无数据|No data|データがありません
 没有匹配项|No matches|一致する項目がありません
 没有找到匹配项|No matches found|一致する項目が見つかりません
-邮箱格式不正确|Invalid email format|メールアドレスの形式が正しくありません
-密码至少 8 个字符|Password must be at least 8 characters|パスワードは8文字以上で入力してください
 密码至少 6 位|Password must be at least 6 characters|パスワードは6文字以上で入力してください
-至少 8 个字符|At least 8 characters|8文字以上
-手机号至少 10 位|Phone number must be at least 10 digits|電話番号は10桁以上で入力してください
-姓名至少 2 个字符|Name must be at least 2 characters|氏名は2文字以上で入力してください
-请填写年龄|Enter your age|年齢を入力
-年龄需满 18 岁|You must be at least 18|18歳以上である必要があります
-网址格式不正确|Invalid URL format|URLの形式が正しくありません
-简介至少 10 个字符|Bio must be at least 10 characters|自己紹介は10文字以上で入力してください
-请选择技术框架|Select a framework|フレームワークを選択
-请至少选择一项兴趣|Select at least one interest|興味を1つ以上選択してください
-请选择性别|Select gender|性別を選択
-请输入 6 位验证码|Enter the 6-digit code|6桁のコードを入力
-请至少添加一个标签|Add at least one tag|タグを1つ以上追加してください
-请先同意服务条款|Please agree to the terms of service|利用規約に同意してください
-该邮箱已被注册|This email is already registered|このメールアドレスは既に登録されています
-年龄|Age|年齢
-个人网站|Website|ウェブサイト
-个人简介|Bio|自己紹介
-简单介绍一下自己…|Tell us a little about yourself…| yourselfを簡単に紹介してください…
-技术框架|Framework|フレームワーク
-支持搜索的下拉框|Searchable select|検索可能なセレクト
-搜索框架…|Search frameworks…|フレームワークを検索…
-兴趣|Interests|興味
 可多选|Multiple selection|複数選択可
-性别|Gender|性別
-订阅邮件通知|Subscribe to email notifications|メール通知を購読
-接收新功能与产品更新|Receive new features and product updates|新機能と製品の更新を受け取る
-文本格式|Text formatting|テキスト形式
-可多选的切换组|Multi-select toggle group|複数選択トグルグループ
-加粗|Bold|太字
-斜体|Italic|斜体
 下划线|Underline|下線
-我已阅读并同意服务条款|I have read and agree to the terms of service|利用規約を読み、同意しました
-总体评分|Overall rating|総合評価
-出生日期|Date of birth|生年月日
-事件时间|Event time|イベント時刻
 日期范围|Date range|日付範囲
-验证码|Verification code|確認コード
-6 位数字验证码|6-digit verification code|6桁の確認コード
-喜欢的颜色|Favorite color|好きな色
-系统取色器，支持十六进制色值|System color picker, supports hex values|システムカラーピッカー、16進数に対応
 标签|Tags|タグ
-按回车或点“添加”创建标签|Press Enter or click Add to create a tag|Enterキーまたは「追加」でタグを作成
-头像|Avatar|アバター
-拖拽或点击上传（不超过 5MB）|Drag or click to upload (max 5MB)|ドラッグまたはクリックでアップロード（最大5MB）
-表单控件总览|Form controls overview|フォームコントロール一覧
-覆盖常见表单控件 —— 基于 TanStack Form + shadcn/ui|Common form controls — built with TanStack Form + shadcn/ui|一般的なフォームコントロール — TanStack Form + shadcn/uiベース
-文本输入|Text inputs|テキスト入力
-下拉选择与组合框|Selects & comboboxes|セレクトとコンボボックス
-复选框与单选框|Checkboxes & radios|チェックボックスとラジオ
-开关与切换|Switches & toggles|スイッチとトグル
-滑块|Sliders|スライダー
-日期与时间|Date & time|日付と時刻
-特殊输入|Special inputs|特殊入力
-文件上传|File uploads|ファイルアップロード
-表单数据预览|Form data preview|フォームデータのプレビュー
 输入后按回车…|Type then press Enter…|入力してEnterを押してください…
 移除|Remove|削除
 上传文件|Upload file|ファイルをアップロード
@@ -286,11 +207,6 @@ English|English|英語
 正在重试…|Retrying…|再試行中…
 正在重试|Retrying|再試行中
 没连上，再试一次|Connection lost, try again|接続できません。もう一度お試しください
-字段联动、异步校验、动态增删行、嵌套对象、跨字段校验与表单级错误提示。|Field linking, async validation, dynamic rows, nested objects, cross-field validation and form-level errors.|フィールド連動、非同期検証、動的行、ネストオブジェクト、クロスフィールド検証とフォームレベルのエラー表示。
-覆盖各种字段类型的完整表单示例。|A complete form example covering all field types.|あらゆるフィールドタイプを網羅した完全なフォーム例。
-多步骤向导式表单示例。|A multi-step wizard form example.|複数ステップのウィザードフォーム例。
-把表单放进抽屉和弹窗，提交按钮放在面板外面。|Put forms in a sheet or dialog, with the submit button outside the panel.|フォームをドロワーやダイアログに入れ、送信ボタンをパネル外に配置します。
-服务端预取 + 客户端水合 + Suspense 查询的完整示例。|A complete example of server prefetch + client hydration + Suspense queries.|サーバープリフェッチ + クライアントハイドレーション + Suspenseクエリの完全な例。
 维护用户列表（React Query + nuqs 表格示例）。|Manage the user list (React Query + nuqs table demo).|ユーザー一覧を管理（React Query + nuqs テーブルの例）。
 开发者选项已解锁|Developer options unlocked|開発者オプションが有効になりました
 当前安装版本|Current installed version|現在のインストールバージョン
@@ -310,7 +226,6 @@ English|English|英語
 暂无通知|No notifications|通知はありません
 请求格式不正确|Invalid request format|リクエスト形式が正しくありません
 待邀请|Pending invitation|招待待ち
-请输入价格|Enter a price|価格を入力
 现行|Current|現行
 料子|Fabric|生地
 环节|Step|段階
@@ -318,16 +233,13 @@ English|English|英語
 编号|Number|番号
 选择日期范围|Select date range|日付範囲を選択
 选择日期|Select date|日付を選択
-国家/地区|Country/region|国/地域
 其他|Other|その他
-给你的体验打个分（0-10）|Rate your experience (0-10)|体験を評価してください（0-10）
 切换界面的深浅配色|Switch the interface between light and dark|画面の明暗を切り替え
 调整界面外观与 AI 问答|Adjust appearance and AI Q&A|外観とAI質問応答を調整
 切换信息栏|Toggle info panel|情報パネルを切り替え
 用户已创建|User created|ユーザーを作成しました
 用户已更新|User updated|ユーザーを更新しました
 用户已删除|User deleted|ユーザーを削除しました
-填写下面的信息以创建商品。|Fill in the information below to create a product.|以下の情報を入力して商品を作成してください。
 那定性呢|What about qualitative?|定性については？
 那定量呢|What about quantitative?|定量については？
 标识合规吗|Is the label compliant?|表示は合规ですか？
@@ -340,9 +252,7 @@ English|English|英語
 没读到问题|No question received|質問を読み取れませんでした
 问题不能为空|Question cannot be empty|質問は空にできません
 模型没有按约定格式回答，请换个模型重试|The model did not reply in the expected format. Try another model.|モデルが指定形式で回答しませんでした。別のモデルでお試しください。
-表单提交成功！|Form submitted successfully!|フォームを送信しました！
 移除文件|Remove file|ファイルを削除
-表单提交成功|Form submitted|フォームを送信しました
 基础功能|Basic features|基本機能
 设置分类|Set category|カテゴリを設定
 选择纤检对照台的界面皮肤|Choose the skin for the Fiber Console|繊維検査コンソールのスキンを選択

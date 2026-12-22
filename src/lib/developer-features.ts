@@ -2,7 +2,7 @@
 // 开发者功能清单（客户端 / 服务端共用，唯一真源）
 // ============================================================
 
-export const DEVELOPER_FEATURE_KEYS = ['chat', 'forms', 'reactQuery', 'icons'] as const;
+export const DEVELOPER_FEATURE_KEYS = ['chat'] as const;
 
 export type DeveloperFeature = (typeof DEVELOPER_FEATURE_KEYS)[number];
 
@@ -18,21 +18,6 @@ export const DEVELOPER_FEATURE_META: Record<DeveloperFeature, DeveloperFeatureMe
     title: '消息',
     description: '即时通讯界面示例',
     route: '/dashboard/chat'
-  },
-  forms: {
-    title: '表单',
-    description: '组件示例中的各类表单',
-    route: '/dashboard/forms'
-  },
-  reactQuery: {
-    title: '数据请求示例',
-    description: '服务端预取与 React Query 示例',
-    route: '/dashboard/react-query'
-  },
-  icons: {
-    title: '图标',
-    description: '图标库浏览页',
-    route: '/dashboard/elements/icons'
   }
 };
 

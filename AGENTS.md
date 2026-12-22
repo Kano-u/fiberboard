@@ -127,7 +127,7 @@ The project follows a feature-based folder structure designed for scalability in
 ├── components/
 │   ├── ui/                # shadcn/ui components (50+ components)
 │   ├── layout/            # Layout components (sidebar, header, etc.)
-│   ├── forms/             # Field components (shadcn TanStack Form anatomy) + demos
+│   ├── forms/             # Field components (shadcn TanStack Form anatomy)
 │   ├── themes/            # Theme system components
 │   ├── kbar/              # Command+K search bar
 │   ├── icons.tsx          # Icon registry
@@ -138,7 +138,6 @@ The project follows a feature-based folder structure designed for scalability in
 │   ├── users/             # User management (React Query + nuqs)
 │   │   ├── api/           # Same pattern: types.ts, data.ts, service.ts, queries.ts
 │   │   └── components/    # Listing, table components
-│   ├── react-query-demo/  # React Query showcase (Pokemon API)
 │   ├── chat/              # Messaging UI (conversations, bubbles, composer)
 │   ├── notifications/     # Notification center & store
 │
@@ -638,10 +637,6 @@ export const Icons = {
 | Theme           | `sun`, `moon`, `brightness`, `laptop`, `palette`                              |
 | Text formatting | `bold`, `italic`, `underline`, `text`                                         |
 | Data / Charts   | `trendingUp`, `trendingDown`, `eyeOff`, `adjustments`                         |
-
-### Icon Showcase Page
-
-Browse all available icons at `/dashboard/elements/icons` — a searchable grid of every icon in the registry.
 
 ### Why This Pattern?
 

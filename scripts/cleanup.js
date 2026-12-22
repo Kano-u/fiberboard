@@ -125,21 +125,7 @@ const DOC_RULES = {
     { file: 'README.md', lines: ['| [Notifications](', '── notifications'] },
     { file: 'AGENTS.md', lines: ['── notifications', '# Remove notification center'] }
   ],
-  themes: [{ file: 'AGENTS.md', lines: ['# Keep one theme, remove rest'] }],
-  examples: [
-    { file: 'README.md', lines: ['| [React Query Demo](', '── react-query'] },
-    // No '── forms' / '── elements' anchors: the only tree line matching
-    // those is src/components/forms/ (the shared field components), which
-    // survives examples removal.
-    { file: 'AGENTS.md', lines: ['── react-query'], sections: ['### Icon Showcase Page'] },
-    {
-      file: 'docs/forms.md',
-      // The multi-step paragraph references the removed demo + use-stepper;
-      // the examples table references the removed /dashboard/forms routes.
-      blocks: [{ start: '**Multi-step forms.**', end: 'multi-step-product-form.tsx' }],
-      sections: ['## Examples in the dashboard']
-    }
-  ]
+  themes: [{ file: 'AGENTS.md', lines: ['# Keep one theme, remove rest'] }]
 };
 
 // ─── Feature Configuration ──────────────────────────────────────────
@@ -197,31 +183,6 @@ const FEATURES = {
     files: ['src/components/ui/notification-card.tsx'],
     dependencies: [],
     navItemsToRemove: ['/dashboard/notifications']
-  },
-  examples: {
-    name: 'Examples (Forms, React Query demo, Icons)',
-    folders: [
-      'src/app/dashboard/forms',
-      'src/app/dashboard/elements',
-      'src/app/dashboard/react-query',
-      'src/features/forms',
-      'src/features/elements',
-      'src/features/react-query-demo'
-    ],
-    // demo-form is the basic-forms page's component; use-stepper is only
-    // consumed by the multi-step demo — both orphaned once the pages go.
-    // The shared field components (src/components/forms/fields, src/lib/form)
-    // stay: the institution and user forms use them.
-    files: ['src/components/forms/demo-form.tsx', 'src/hooks/use-stepper.tsx'],
-    dependencies: [],
-    navItemsToRemove: [
-      '/dashboard/forms/basic',
-      '/dashboard/forms/multi-step',
-      '/dashboard/forms/sheet-form',
-      '/dashboard/forms/advanced',
-      '/dashboard/react-query',
-      '/dashboard/elements/icons'
-    ]
   },
   themes: {
     name: 'Extra Themes (keep only one theme)',
@@ -510,7 +471,7 @@ class FeatureCleanup {
   // the feature files still exist on disk, so survivors are computed as
   // "files not scheduled for deletion by the selected features".
   cleanConditionalDeps() {
-    // zustand: chat/notifications stores · motion: chat + the examples multi-step form
+    // zustand: chat/notifications stores · motion: chat
     const CONDITIONAL_DEPS = ['zustand', 'motion'];
 
     const pkgPath = path.join(ROOT, 'package.json');
