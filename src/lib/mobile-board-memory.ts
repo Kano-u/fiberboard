@@ -1,5 +1,7 @@
 /** 移动端看板模块宫格页。 */
 export const BOARD_PATH = '/dashboard/board';
+/** 移动端「AI 问答」页。 */
+export const AI_QUERY_PATH = '/dashboard/ai-query';
 /** 移动端「我的」页。 */
 export const ME_PATH = '/dashboard/me';
 
@@ -10,9 +12,14 @@ export function isMePath(pathname: string): boolean {
   return pathname === ME_PATH || pathname.startsWith(`${ME_PATH}/`);
 }
 
-/** 看板区域：/dashboard 下的页面，但不包含「我的」。 */
+/** 是否在「AI 问答」及其子页面。 */
+export function isAiQueryPath(pathname: string): boolean {
+  return pathname === AI_QUERY_PATH || pathname.startsWith(`${AI_QUERY_PATH}/`);
+}
+
+/** 看板区域：/dashboard 下的页面，但不包含「我的」与「AI 问答」。 */
 function isBoardAreaPath(pathname: string): boolean {
-  return pathname.startsWith('/dashboard/') && !isMePath(pathname);
+  return pathname.startsWith('/dashboard/') && !isMePath(pathname) && !isAiQueryPath(pathname);
 }
 
 /** 读取上次停留在看板模块内的路径，无效时返回 null。 */
