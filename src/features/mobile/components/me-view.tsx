@@ -28,7 +28,7 @@ export function MeView() {
     {
       href: '/dashboard/me/settings',
       title: '设置',
-      description: '主题、AI 与管理',
+      description: '主题、语言、AI 与管理',
       icon: Icons.settings
     },
     {

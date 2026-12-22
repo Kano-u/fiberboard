@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Icons } from '@/components/icons';
 import { useDeveloperAccess } from '@/components/layout/auth-provider';
 import { SettingsManageSection } from '@/components/layout/settings-manage-section';
+import { LanguageSettingsForm } from '@/components/layout/language-settings-form';
 import { ThemeSettingsForm } from '@/components/layout/theme-settings-form';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { DeveloperSettingsSection } from '@/features/developer/components/developer-settings-section';
@@ -15,6 +16,7 @@ import { useTranslations } from 'next-intl';
 
 const SECTIONS: { value: SettingsPageSection; label: string; icon: typeof Icons.palette }[] = [
   { value: 'theme', label: '主题', icon: Icons.palette },
+  { value: 'language', label: '语言', icon: Icons.language },
   { value: 'ai', label: 'AI', icon: Icons.sparkles },
   { value: 'manage', label: '管理', icon: Icons.userPen }
 ];
@@ -56,6 +58,12 @@ export function SettingsView({ initialSection }: { initialSection: SettingsPageS
         <TabsContent value='theme' keepMounted>
           <div className='border-border bg-card rounded-xl border p-4'>
             <ThemeSettingsForm />
+          </div>
+        </TabsContent>
+
+        <TabsContent value='language' keepMounted>
+          <div className='border-border bg-card rounded-xl border p-4'>
+            <LanguageSettingsForm />
           </div>
         </TabsContent>
 

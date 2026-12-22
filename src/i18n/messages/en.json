@@ -915,8 +915,11 @@
   "我的": "Me",
   "移动端导航": "Mobile navigation",
   "选择要进入的模块": "Choose a module to open",
-  "主题、AI 与管理": "Theme, AI and management",
+  "主题、语言、AI 与管理": "Theme, language, AI and management",
   "版本信息与基础功能": "Version info and core features",
   "查看系统与业务通知": "View system and business notifications",
-  "纤检对照台 · 纤维成分与检测标准查询助手": "Fiber Standards Workbench · Fiber composition and testing standards assistant"
+  "纤检对照台 · 纤维成分与检测标准查询助手": "Fiber Standards Workbench · Fiber composition and testing standards assistant",
+  "界面语言": "Interface language",
+  "选择界面显示语言": "Choose the interface display language",
+  "调整界面外观、语言与 AI 问答": "Adjust appearance, language and AI Q&A"
 }

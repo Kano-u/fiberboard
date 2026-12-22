@@ -28,7 +28,9 @@ export default function Header() {
         <div className='hidden sm:block'>
           <ThemeSelector />
         </div>
-        <LanguageSelector />
+        <div className='hidden md:block'>
+          <LanguageSelector />
+        </div>
         <div className='hidden md:block'>
           <NotificationCenter />
         </div>

@@ -18,7 +18,7 @@ export default async function SettingsPage({
     : 'theme';
 
   return (
-    <PageContainer pageTitle='设置' pageDescription='调整界面外观与 AI 问答'>
+    <PageContainer pageTitle='设置' pageDescription='调整界面外观、语言与 AI 问答'>
       <SettingsView initialSection={initialSection} />
     </PageContainer>
   );

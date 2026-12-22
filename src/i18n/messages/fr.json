@@ -915,8 +915,11 @@
   "我的": "Moi",
   "移动端导航": "Navigation mobile",
   "选择要进入的模块": "Choisir un module à ouvrir",
-  "主题、AI 与管理": "Thème, IA et gestion",
+  "主题、语言、AI 与管理": "Thème, langue, IA et gestion",
   "版本信息与基础功能": "Informations de version et fonctions de base",
   "查看系统与业务通知": "Voir les notifications système et métier",
-  "纤检对照台 · 纤维成分与检测标准查询助手": "Poste de comparaison des fibres · Assistant de recherche sur la composition des fibres et les normes d'essai"
+  "纤检对照台 · 纤维成分与检测标准查询助手": "Poste de comparaison des fibres · Assistant de recherche sur la composition des fibres et les normes d'essai",
+  "界面语言": "Langue de l'interface",
+  "选择界面显示语言": "Choisir la langue d'affichage de l'interface",
+  "调整界面外观、语言与 AI 问答": "Ajuster l'apparence de l'interface, la langue et les questions et réponses sur l'IA"
 }
